@@ -1,4 +1,25 @@
-# Dashboard data
+# Paid media dashboard
+
+[Open the interactive Looker Studio report](https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC)
+
+## Which ads could receive another booking?
+
+Choose **Starbucks** in the brand filter. The four deliveries cost **$324** and generated **644 clicks**. Set the decision filter to **fails**. The remaining Boston video cost **$72** and received **168 clicks**. It generated first orders for $6 each, but 12% of reviewed customers uninstalled the app against a 10% ceiling. [See the booking decision](../04-starbucks-video-creative-performance-analysis/CASE_STUDY.md).
+
+Reset both filters to see the full exercise sample. The table shows media spend and clicks by brand. The bar chart groups historical spend by the decision on a future booking. The filters apply to both views. Costs in rand use the fixed illustrative conversion below.
+
+| Decision | What the row tells us |
+|---|---|
+| clears | The placement qualifies for consideration under the worked examples. Another qualifying ad may still win. |
+| fails | The reviewed rate breaches the request’s limit. |
+| pending | A required report was still open. |
+| ineligible | The audience is outside the approved scope. |
+| closed | The placement has no spend capacity. |
+| zero outcomes | The latest report records no qualifying conversions. |
+
+The dashboard includes 113 exercise deliveries across 14 independent requests. Historical totals describe the sample. The budgets belong to separate briefs, and the different success events cannot be added into a meaningful conversion total. The real training campaign is excluded. [Read the settlement assumptions](../portfolio/README.md).
+
+## Source fields
 
 [`portfolio_results.csv`](portfolio_results.csv) puts all ten studies in one table for Looker Studio, Power BI or a spreadsheet. Each row is one ad delivery in one audience, with its spend, clicks, qualifying outcomes, cost per outcome, quality result and planned budget. Money appears in USD, as supplied, and in rand at R17.46 per USD (fixed illustration, rounded for display).
 
@@ -17,11 +38,6 @@
 
 `python run_all.py` regenerates this file after the studies. To rebuild only this table, run `python dashboard/export.py` from the repository root.
 
-## Report layout
-
-1. **Scorecards:** total spend, total qualifying outcomes and total planned budget, with a brand filter.
-2. **Bar chart:** cost per outcome by ad, coloured by `passes_quality`. This shows where the cheapest ad failed the quality check.
-3. **Table:** brand, audience, ad, cost per outcome, quality and planned budget, sorted by `cost_rank`.
-4. **Bar chart:** planned budget by brand.
+The live report uses a Google Sheets snapshot of the CSV. Rerunning the local scripts updates the CSV only.
 
 [Back to the portfolio](../README.md)

@@ -4,7 +4,7 @@ I plan paid search and social campaigns in South Africa and track which ads brin
 At [Mazda Southern Africa](real-work/CASE_STUDY.md), my Google Ads and local search work generated **210 test-drive enquiries and 140 dealer leads in three months**.<br>
 At [Initium Venture Solutions](11-b2b-training-lead-generation/CASE_STUDY.md), I generated **85 B2B leads at R340 per lead** and improved landing-page conversion by **18%**.
 
-[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Portfolio PDF](resources/Lungelo-Sibisi-Portfolio.pdf) · [Watch the 70-second walkthrough](walkthrough/starbucks.mp4) · [Dashboard data](dashboard/README.md)
+[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Portfolio PDF](resources/Lungelo-Sibisi-Portfolio.pdf) · [Watch the 70-second walkthrough](walkthrough/starbucks.mp4) · [Looker Studio dashboard](https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC)
 
 ## Which shot should open the Starbucks ad?
 
@@ -13,6 +13,8 @@ At [Initium Venture Solutions](11-b2b-training-lead-generation/CASE_STUDY.md), I
 ![The one-second order-ahead shot drew 36 clicks. The three-second opening drew 14.](04-starbucks-video-creative-performance-analysis/outputs/clicks.png)
 
 [Read the Starbucks case](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · [Video transcript](walkthrough/transcript.md)
+
+[Explore the dashboard](dashboard/README.md) · Filter by Starbucks and select **fails** to see why the cheaper Boston video missed the quality check.
 
 ## Two more decisions
 

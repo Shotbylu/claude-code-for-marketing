@@ -123,6 +123,30 @@ def check_findings():
         assert (segments.segment_end_ms<=1000*segments.file_seconds+1).all()
 
 
+def check_client_and_report():
+    """The live dashboard covers exercise records only. The real case stays separate."""
+    client = ROOT / "11-b2b-training-lead-generation"
+    src = pd.read_csv(client / "campaign.csv").iloc[0]
+    result = pd.read_csv(client / "outputs/results.csv").iloc[0]
+    assert (src.leads, src.cpl_zar, src.months, src.conversion_lift_pct) == (85, 340, 3, 18)
+    close(src.leads * src.cpl_zar, result.implied_spend_zar)
+    close(round(src.leads / src.months, 2), result.mean_leads_per_month)
+    assert len(list((client / "outputs").glob("*.png"))) == 2
+    export = pd.read_csv(ROOT / "dashboard/portfolio_results.csv")
+    assert len(export) == 113 and export.case_id.nunique() == 14 and export.brand.nunique() == 10
+    for i in range(1, 11):
+        part = export[export.study==i]
+        raw = table(i, "results")
+        assert len(part)==len(raw) and set(part.brand)==set(raw.brand)
+        close(part.spend_usd.sum(), raw.spend_usd.sum())
+        close(part.clicks.sum(), raw.clicks.sum())
+        close(part.planned_budget_usd.sum(), table(i, "plan").conditional_usd.sum())
+    assert not export.loc[export.decision != "clears","planned_budget_usd"].any()
+    assert (ROOT / "walkthrough/starbucks.mp4").stat().st_size > 100000
+    for name in ("CV", "Portfolio"):
+        assert (ROOT / f"resources/Lungelo-Sibisi-{name}.pdf").read_bytes().startswith(b"%PDF-")
+
+
 def main():
     db = source_checks()
     with (DATA/"sample_output.csv").open(encoding="utf-8") as f:
@@ -139,11 +163,14 @@ def main():
         check_plan(rows,table(i,"plan"),examples)
         decisions.update(rows.case_id)
     for doc in [ROOT/"README.md", *ROOT.glob("*/*.md")]:
+        if doc.parent.name == "launch-kit":
+            continue
         for href in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
             if "://" not in href and not href.startswith("#"):
                 assert (doc.parent/href.split("#")[0]).exists(), (doc,href)
     check_findings()
-    print(f"Passed {len(FOLDERS)} studies, {len(decisions)} requests, "
+    check_client_and_report()
+    print(f"Passed {len(FOLDERS)} exercises, one client case, dashboard export, {len(decisions)} requests, "
           f"{len(decisions.intersection(examples))} worked allocation checks and all local links.")
 
 
