@@ -2,6 +2,34 @@
 
 [Open the interactive Looker Studio report](https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC)
 
+<!-- summary:start -->
+## Where did the spend go?
+
+The 113 exercise deliveries generated **40,903 clicks** on **$16,749.11 (R292,439.46)** in spend. Ads that qualified for another booking accounted for **62.1%** of that spend.
+
+| Booking decision | Spend (USD) | Spend (ZAR) | Clicks |
+|---|---:|---:|---:|
+| clears | $10,401.96 | R181,618.23 | 23,562 |
+| ineligible | $3,870.90 | R67,585.91 | 11,402 |
+| fails | $967.00 | R16,883.82 | 1,779 |
+| pending | $922.35 | R16,104.23 | 2,078 |
+| closed | $320.00 | R5,587.20 | 524 |
+| zero outcomes | $266.90 | R4,660.07 | 1,558 |
+
+| Brand | Spend (USD) | Spend (ZAR) | Clicks |
+|---|---:|---:|---:|
+| Target | $6,484.40 | R113,217.62 | 12,547 |
+| Ramp | $1,805.25 | R31,519.68 | 6,352 |
+| LinkedIn | $1,467.60 | R25,624.30 | 2,939 |
+| IKEA | $1,318.00 | R23,012.28 | 2,614 |
+| Fanout | $1,166.64 | R20,369.52 | 3,682 |
+| NVIDIA | $1,148.22 | R20,047.92 | 5,902 |
+| Renault | $1,039.00 | R18,140.94 | 2,086 |
+| Cursor | $1,004.00 | R17,529.84 | 1,992 |
+| Samsung | $992.00 | R17,320.32 | 2,145 |
+| Starbucks | $324.00 | R5,657.04 | 644 |
+<!-- summary:end -->
+
 ## Which ads could receive another booking?
 
 Choose **Starbucks** in the brand filter. The four deliveries cost **$324** and generated **644 clicks**. Set the decision filter to **fails**. The remaining Boston video cost **$72** and received **168 clicks**. It generated first orders for $6 each, but 12% of reviewed customers uninstalled the app against a 10% ceiling. [See the booking decision](../04-starbucks-video-creative-performance-analysis/CASE_STUDY.md).

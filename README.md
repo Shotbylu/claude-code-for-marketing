@@ -14,7 +14,7 @@ At [Initium Venture Solutions](11-b2b-training-lead-generation/CASE_STUDY.md), I
 
 [Read the Starbucks case](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · [Video transcript](walkthrough/transcript.md)
 
-[Explore the dashboard](dashboard/README.md) · Filter by Starbucks and select **fails** to see why the cheaper Boston video missed the quality check.
+[View the dashboard results without signing in](dashboard/README.md) · In Looker Studio, filter by Starbucks and select **fails** to see why the cheaper Boston video missed the quality check.
 
 ## Two more decisions
 

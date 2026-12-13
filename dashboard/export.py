@@ -34,3 +34,34 @@ table = table[front + [c for c in table.columns if c not in front]]
 assert table.study.nunique() == 10
 table.to_csv(OUT, index=False, lineterminator="\n")
 print(f"Wrote {len(table)} rows to {OUT.relative_to(ROOT)}")
+
+
+def summary_lines(data):
+    """Publish the same figures in GitHub for readers without Google access."""
+    totals = data[["spend_usd", "spend_zar", "clicks"]].sum()
+    eligible = data.loc[data.decision == "clears", "spend_usd"].sum()
+    lines = [
+        "## Where did the spend go?",
+        "",
+        f"The {len(data)} exercise deliveries generated **{totals.clicks:,.0f} clicks** "
+        f"on **${totals.spend_usd:,.2f} (R{totals.spend_zar:,.2f})** in spend. "
+        f"Ads that qualified for another booking accounted for **{eligible / totals.spend_usd:.1%}** "
+        "of that spend.",
+        "",
+    ]
+    for field, label in [("decision", "Booking decision"), ("brand", "Brand")]:
+        grouped = data.groupby(field)[["spend_usd", "spend_zar", "clicks"]].sum()
+        lines.extend([f"| {label} | Spend (USD) | Spend (ZAR) | Clicks |", "|---|---:|---:|---:|"])
+        for row in grouped.sort_values("spend_usd", ascending=False).itertuples():
+            lines.append(f"| {row.Index} | ${row.spend_usd:,.2f} | R{row.spend_zar:,.2f} | {row.clicks:,} |")
+        lines.append("")
+    return "\n".join(lines)
+
+
+readme = OUT.with_name("README.md")
+before, start, rest = readme.read_text(encoding="utf-8").partition("<!-- summary:start -->")
+_, end, after = rest.partition("<!-- summary:end -->")
+if not start or not end:
+    raise ValueError("Dashboard summary markers are missing")
+with readme.open("w", encoding="utf-8", newline="\n") as doc:
+    doc.write(before + start + "\n" + summary_lines(table) + end + after)
