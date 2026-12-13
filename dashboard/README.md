@@ -1,6 +1,6 @@
 # Dashboard data
 
-[`portfolio_results.csv`](portfolio_results.csv) puts all ten studies in one table for Looker Studio, Power BI or a spreadsheet. Each row is one ad delivery in one audience, with its spend, clicks, qualifying outcomes, cost per outcome, quality result and planned budget. Money appears in USD, as supplied, and in rand at R17.46 per USD (SARB reference rate, 10 December 2026).
+[`portfolio_results.csv`](portfolio_results.csv) puts all ten studies in one table for Looker Studio, Power BI or a spreadsheet. Each row is one ad delivery in one audience, with its spend, clicks, qualifying outcomes, cost per outcome, quality result and planned budget. Money appears in USD, as supplied, and in rand at R17.46 per USD (fixed illustration, rounded for display).
 
 | Column | Meaning |
 |---|---|

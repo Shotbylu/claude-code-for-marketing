@@ -1,28 +1,25 @@
-# Lungelo Sibisi · Paid media & performance marketing
+# Lungelo Sibisi | Paid media and performance marketing
 
-**I turn ad spend into leads and sales, and I can show which rand did the work.** I'm a paid media and performance marketing specialist in South Africa with 4 years across automotive, B2B, energy, mining and education. I plan campaigns on Meta, Google, LinkedIn and TikTok, set up the tracking, and read the results in GA4, Looker Studio, SQL and Python.
+I plan paid search and social campaigns in South Africa and track which ads bring in leads.<br>
+At [Mazda Southern Africa](real-work/CASE_STUDY.md), my Google Ads and local search work generated **210 test-drive enquiries and 140 dealer leads in three months**.<br>
+At [Initium Venture Solutions](11-b2b-training-lead-generation/CASE_STUDY.md), I generated **85 B2B leads at R340 per lead** and improved landing-page conversion by **18%**.
 
-[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Portfolio PDF](resources/Lungelo-Sibisi-Portfolio.pdf) · [70-second walkthrough](walkthrough/starbucks.mp4) · [Dashboard data](dashboard/README.md)
+[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Portfolio PDF](resources/Lungelo-Sibisi-Portfolio.pdf) · [Watch the 70-second walkthrough](walkthrough/starbucks.mp4) · [Dashboard data](dashboard/README.md)
 
-## Results from my own campaigns
+## Which shot should open the Starbucks ad?
 
-| Where | What I delivered |
-|---|---|
-| [Mazda Southern Africa](real-work/CASE_STUDY.md) | **210 test-drive enquiries and 140 dealer leads** in 3 months from Google Ads and Local SEO |
-| [Mazda Southern Africa](real-work/CASE_STUDY.md) | **R20 million a year** in budget managed across 4 agencies, with **93%** accurate conversion tracking |
-| [B2B training provider](11-b2b-training-lead-generation/CASE_STUDY.md) | **85 B2B leads at R340 each** in 3 months, with an **18%** lift in landing-page conversion |
+**Test the order-ahead screen first.** In this exercise, 490 of 1,180 playbacks ended in the first three seconds. The next second accounted for 36 of 73 recorded clicks. I would test the new opening against the original and compare cost per fulfilled order while keeping seven-day uninstalls at or below 10%.
 
-## What the ten exercise studies show
+![The one-second order-ahead shot drew 36 clicks. The three-second opening drew 14.](04-starbucks-video-creative-performance-analysis/outputs/clicks.png)
 
-Ten brands, ten questions a marketing team asks before spending more. Each study ends in a clear spending decision, backed by SQL and Python that anyone can rerun.
+[Read the Starbucks case](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · [Video transcript](walkthrough/transcript.md)
 
-![The order-ahead shot drew 36 of 73 clicks in one second of the Starbucks video](04-starbucks-video-creative-performance-analysis/outputs/clicks.png)
+## Two more decisions
 
-- [Target](02-target-apple-product-profitability-analysis/CASE_STUDY.md) · The cheaper ad isn't always the profitable one. AirPods earned **USD 480 (about R8,380)** more profit than the Apple Watch ad.
-- [Starbucks](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · One second of video drew **36 of 73** clicks. I'd test that shot as the opener. [Watch the walkthrough](walkthrough/starbucks.mp4) ([transcript](walkthrough/transcript.md)).
-- [Fanout](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md) · Double counting inflated results from **120 to 212** and pointed the budget at the wrong ad.
+- [Target](02-target-apple-product-profitability-analysis/CASE_STUDY.md) · **AirPods earned $480 (about R8,380) more after ad costs** in one comparison, even though the Watch ad cost less per sale.
+- [Fanout](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md) · **Removing double counting changed the winning ad.** The corrected report showed 120 first cross-posts instead of 212.
 
-**About the data** · Studies 01 to 10 are my independent analyses of HackerRank marketing exercises that use real brand names. The figures describe the exercise scenarios, not the brands' real performance. Amounts are in USD as supplied. Rand figures use R17.46 per USD (SARB reference rate, 10 December 2026). Study 11 and the Mazda page are my own client work.
+I use GA4 and Looker Studio for reporting, and SQL and Python to check the numbers. The first ten studies use HackerRank exercise data. They describe scenarios involving real brands. The training and Mazda results come from my own work. Dollar figures are USD. Approximate rand amounts use a fixed illustration of R17.46 per dollar.
 
 ## Project index
 
@@ -46,7 +43,7 @@ Open a project for its charts, SQL and results. The last column goes straight to
 
 The exercise studies draw on eight SQLite databases, 30 [campaign briefs](data/campaign_briefs/) and 14 independent requests, each with its own cutoff, success event and budget. I count only the qualifying outcome, use the latest version of each report, check quality limits before ranking on cost and stop when the authorised budget runs out.
 
-The supplied reports lack settlement dates, so every spending plan is conditional on dated confirmation. [Reading the outputs](portfolio/README.md) sets out the settlement rule, the checks and the columns. The [shared SQL](portfolio/base.sql) implements them.
+[How I treated settlement dates and missing evidence](portfolio/README.md) · [Shared SQL](portfolio/base.sql)
 
 ## How to run
 

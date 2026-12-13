@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Marketing Attribution and Reporting Audit |
 | **Core skill** | Data reconciliation |
-| **One-line result** | Replacing superseded reports brought the US Eastern count from 212 to 120 first cross-posts. |
+| **One-line result** | Removing duplicate reports cut the count from 212 to 120 and changed which ad won. |
 
 [**Read the case study**](CASE_STUDY.md) · [Reconciliation by delivery](outputs/reconciliation.csv) · [Campaign brief](../data/campaign_briefs/fanout.md)
 

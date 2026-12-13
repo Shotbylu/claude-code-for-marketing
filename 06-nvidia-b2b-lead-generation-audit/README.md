@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | B2B Lead Generation Audit |
 | **Core skill** | Conversion tracking |
-| **One-line result** | Two dashboard zeros masked different states. One review had returned a final zero and the other was still open. |
+| **One-line result** | Pause the ad with a final zero. Wait for the open review before deciding on the other one. |
 
 [**Read the case study**](CASE_STUDY.md) · [Review trail](outputs/audit.csv) · [Campaign brief](../data/campaign_briefs/nvidia.md)
 

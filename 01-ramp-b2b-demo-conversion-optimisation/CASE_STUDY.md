@@ -2,7 +2,7 @@
 
 **A/B testing** · HackerRank exercise · data as of 16 January 2026
 
-> **In short:** A new opening line more than doubled attended demos (100 vs 44) for the same spend, so it gets the budget.
+> **Keep the new opener. It brought in 100 attended demos instead of 44 for the same spend.**
 
 ## Should the team ship the new opening line?
 

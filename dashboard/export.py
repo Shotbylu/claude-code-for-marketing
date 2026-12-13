@@ -6,7 +6,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent / "portfolio_results.csv"
-# SARB reference rate for 10 December 2026. Exercise amounts are USD; rand is for reading only.
+# Fixed illustrative conversion. Exercise amounts are USD; rand is for reading only.
 ZAR_PER_USD = 17.46
 KEEP = ["case_id", "region", "platform", "channel", "audience", "ad_id", "spend_usd", "impressions",
         "clicks", "reported_outcomes", "cpa_usd", "guardrail_pct", "secondary_limit_pct", "passes",

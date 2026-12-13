@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Developer Acquisition Strategy |
 | **Core skill** | Performance marketing |
-| **One-line result** | Both cheapest ads failed the quality check. The next-best pair can take USD 152 (about R2,650) of the USD 188 budget. |
+| **One-line result** | Reject both cheapest ads. The alternatives pass quality checks and can take $152 (about R2,650). |
 
 [**Read the case study**](CASE_STUDY.md) · [Review costs and retention](outputs/review_cost.csv) · [Campaign brief](../data/campaign_briefs/cursor.md)
 

@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Galaxy Fold8 Customer Acquisition |
 | **Core skill** | Paid media optimisation |
-| **One-line result** | Only one ad stayed under the 8% product-return limit in both California and Texas. |
+| **One-line result** | Use the group chat ad in both states. It was the only option that cleared both return checks. |
 
 [**Read the case study**](CASE_STUDY.md) · [Acquisition by market](outputs/acquisition.csv) · [Campaign brief](../data/campaign_briefs/samsung.md)
 

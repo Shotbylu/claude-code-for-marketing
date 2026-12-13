@@ -2,7 +2,7 @@
 
 **Funnel optimisation** · HackerRank exercise · data as of 13 April 2026
 
-> **In short:** The ads got 46,376 impressions, 962 clicks, 294 test-drive bookings and 89 test drives. The biggest loss came before the click, so the ad itself is the first fix.
+> **Test a clearer headline. Of 46,376 impressions, 962 led to clicks and 89 to eligible test drives.**
 
 ## Where does the test-drive funnel lose the most people?
 

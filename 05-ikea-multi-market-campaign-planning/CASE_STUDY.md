@@ -2,7 +2,7 @@
 
 **Budget allocation** · HackerRank exercise · data as of 17 January 2026
 
-> **In short:** The best-looking Chicago result came from an audience the brief excluded. I put USD 77 (about R1,340) into each approved audience instead and left USD 17 of the **USD 171 (about R2,990)** budget unspent.
+> **Put $77 (about R1,340) into each approved market and keep $17 (about R300) in reserve.**
 
 ## Why would a Chicago-only filter waste budget?
 

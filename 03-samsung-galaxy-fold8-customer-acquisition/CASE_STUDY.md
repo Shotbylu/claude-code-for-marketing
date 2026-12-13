@@ -2,7 +2,7 @@
 
 **Paid media optimisation** · HackerRank exercise · data as of 21 March 2026
 
-> **In short:** One phone ad worked in both states. The cheaper rivals had more than double the allowed product returns, so I didn't fund them.
+> **Use the group chat ad in both states. It was the only option that cleared both return checks.**
 
 ## Can one Fold8 ad cover both markets?
 

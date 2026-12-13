@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Multi-Market Campaign Planning |
 | **Core skill** | Budget allocation |
-| **One-line result** | Two approved audiences take USD 77 (about R1,340) each, leaving USD 17 of a USD 171 budget unspent. |
+| **One-line result** | Put $77 (about R1,340) into each approved market and keep $17 (about R300) in reserve. |
 
 [**Read the case study**](CASE_STUDY.md) · [Audience and eligibility checks](outputs/placement_review.csv) · [Campaign brief](../data/campaign_briefs/ikea.md)
 

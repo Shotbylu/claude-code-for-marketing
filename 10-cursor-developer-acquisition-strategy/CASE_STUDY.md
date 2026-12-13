@@ -2,7 +2,7 @@
 
 **Performance marketing** · HackerRank exercise · data as of 21 October 2026
 
-> **In short:** The cheapest ads failed the quality check. I put **USD 152 of USD 188 (about R2,650 of R3,280)** behind the next-best ads and held the rest.
+> **Reject both cheapest ads. The alternatives pass quality checks and can take $152 (about R2,650).**
 
 ## Which developer acquisition ads can scale?
 

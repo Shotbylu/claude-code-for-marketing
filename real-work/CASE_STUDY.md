@@ -37,4 +37,4 @@ The ten exercise studies use supplied data. This page covers campaigns I run mys
 | Test copy and creative, scale the winner | [A/B test one change at a time](../01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md) |
 | Follow the funnel from click to test drive | [Find where the funnel loses people](../07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md) |
 
-[Back to the portfolio](../README.md) · [LinkedIn](https://www.linkedin.com/in/lungelo-sibisi) · [Portfolio PDF](../resources/Lungelo-Sibisi-Portfolio.pdf)
+[Back to the portfolio](../README.md) · [LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [Portfolio PDF](../resources/Lungelo-Sibisi-Portfolio.pdf)

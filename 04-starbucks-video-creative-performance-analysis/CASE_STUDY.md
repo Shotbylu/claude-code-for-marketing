@@ -2,7 +2,7 @@
 
 **Creative strategy** · HackerRank exercise · data as of 5 June 2026
 
-> **In short:** One second of video, the shot of the order-ahead screen, drew **36 of 73 clicks**. I'd make it the opening shot and test it.
+> **Test the order-ahead shot first. It drew 36 of 73 clicks in one second.**
 
 ## What should viewers see first?
 

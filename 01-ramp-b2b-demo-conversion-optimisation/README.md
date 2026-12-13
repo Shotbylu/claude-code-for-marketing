@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | B2B Demo Conversion Optimisation |
 | **Core skill** | A/B testing |
-| **One-line result** | The new opening line cut reported cost per attended demo by 56% in the test that kept the button fixed. |
+| **One-line result** | Keep the new opener. It brought in 100 attended demos instead of 44 for the same spend. |
 
 [**Read the case study**](CASE_STUDY.md) · [Comparison records](outputs/arms.csv) · [Campaign brief](../data/campaign_briefs/ramp.md)
 

@@ -2,7 +2,7 @@
 
 **Conversion tracking** · HackerRank exercise · data as of 19 August 2026
 
-> **In short:** Two dashboards showed zero downloads. One zero was real and the other was a report still waiting for review, so pausing both campaigns would have been a mistake.
+> **Pause the ad with a final zero. Wait for the open review before deciding on the other one.**
 
 ## Did the guide campaign really deliver zero downloads?
 

@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Apple Product Profitability Analysis |
 | **Core skill** | Commercial analytics |
-| **One-line result** | AirPods earned USD 480 (about R8,380) more profit after ad costs, even though the Watch ad cost less per sale. |
+| **One-line result** | AirPods earned $480 (about R8,380) more after ad costs, even though the Watch ad cost less per sale. |
 
 [**Read the case study**](CASE_STUDY.md) · [Unit economics and placement rankings](outputs/economics.csv) · [Campaign brief](../data/campaign_briefs/target.md)
 

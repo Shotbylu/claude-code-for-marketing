@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | Automotive Lead-to-Test-Drive Analysis |
 | **Core skill** | Funnel optimisation |
-| **One-line result** | Only 89 of 294 bookings led to eligible drives. The largest percentage drop came before the click. |
+| **One-line result** | Test a clearer headline. Of 46,376 impressions, 962 led to clicks and 89 to eligible test drives. |
 
 [**Read the case study**](CASE_STUDY.md) · [Regional and combined funnels](outputs/funnel.csv) · [Campaign brief](../data/campaign_briefs/renault.md)
 

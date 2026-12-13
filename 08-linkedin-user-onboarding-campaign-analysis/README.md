@@ -4,7 +4,7 @@
 |---|---|
 | **Project** | User Onboarding Campaign Analysis |
 | **Core skill** | Growth marketing |
-| **One-line result** | Texas: 126 first campaigns at USD 5.82 (about R102) each. New York: 90 at USD 8.15 (about R142). |
+| **One-line result** | Prioritise Texas. A first publication cost $5.82 (about R102) there and $8.15 (about R142) in New York. |
 
 [**Read the case study**](CASE_STUDY.md) · [Onboarding by state](outputs/activation.csv) · [Campaign brief](../data/campaign_briefs/linkedin.md)
 

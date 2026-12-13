@@ -2,7 +2,7 @@
 
 **Data reconciliation** · HackerRank exercise · data as of 9 April 2026
 
-> **In short:** Counting every report version inflated results from 120 to 212 and changed which ad looked best. After removing double counting, a different ad deserves the budget.
+> **Removing duplicate reports cut the count from 212 to 120 and changed which ad won.**
 
 ## Why did the reported winner change?
 
