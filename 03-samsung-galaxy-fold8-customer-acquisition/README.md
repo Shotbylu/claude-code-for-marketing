@@ -4,11 +4,11 @@
 |---|---|
 | **Project** | Galaxy Fold8 Customer Acquisition |
 | **Core skill** | Paid media optimisation |
-| **One-line result** | Only ad 41 cleared the 8% return limit in both California and Texas. |
+| **One-line result** | Only one ad stayed under the 8% product-return limit in both California and Texas. |
 
 [**Read the case study**](CASE_STUDY.md) · [Acquisition by market](outputs/acquisition.csv) · [Campaign brief](../data/campaign_briefs/samsung.md)
 
-HackerRank exercise · 21 March 2026 · [`case_10`](../data/sample_marketing_requests.csv)
+HackerRank exercise · data as of 21 March 2026 · [`case_10`](../data/sample_marketing_requests.csv)
 
 ![Retained Fold8 order costs and status in California and Texas](outputs/cost.png)
 

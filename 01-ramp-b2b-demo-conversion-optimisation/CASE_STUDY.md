@@ -1,6 +1,8 @@
 # Ramp | B2B Demo Conversion Optimisation
 
-**A/B testing** · HackerRank exercise · 16 January 2026
+**A/B testing** · HackerRank exercise · data as of 16 January 2026
+
+> **In short:** A new opening line more than doubled attended demos (100 vs 44) for the same spend, so it gets the budget.
 
 ## Should the team ship the new opening line?
 

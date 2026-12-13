@@ -2,6 +2,23 @@
 
 [Portfolio](../README.md) · [Reporting SQL](base.sql) · [Runner](core.py) · [Checks](../verify.py)
 
+## Data and settlement rule
+
+The repository includes eight SQLite databases, 30 [campaign briefs](../data/campaign_briefs/), 500 [requests](../data/marketing_requests.csv), 37 [sample requests](../data/sample_marketing_requests.csv) and the supplied response files. The studies use **14 independent requests**. Each has its own cutoff, success event and budget. Spending proposals are separate scenarios.
+
+**Settlement is the main limitation.** A result is confirmed only if its report was available and its explicit `settles_on` date was on or before the request’s `as_of` date. Later settlements are pending and cannot affect the decision. A missing date leaves settlement unverified. Every populated outcome-stage row and every populated secondary numerator in this snapshot lacks that date. The strict view therefore has no date-confirmed cost per outcome and releases no spend.
+
+The [worked examples](../data/sample_output.csv) treat populated reports with blank dates as usable. I present that **conditional view** in the case studies and charts. It excludes pending reviews and future reports. Every project keeps the two views separate in `outputs/results.csv` and `outputs/plan.csv`. Require dated confirmation before acting on any proposal.
+
+| Check | How it works |
+|---|---|
+| Scope | Match request, campaign, brand, scope and ad. Keep ineligible records visible for audit and exclude them from the buy. |
+| Attribution | Use the latest visible revision for each delivery and event. Count only the requested qualifying outcome. Keep a measured zero distinct from an unknown result. |
+| Unit cost | Divide total spend by total qualifying outcomes for the same cohort. A zero or missing count has no unit cost. Target’s net event already deducts returns and cancellations. |
+| Quality | Divide the secondary numerator by its denominator, multiply by 100 and apply the request’s operator and limit before rounding. Flag the cost leader if it fails. |
+| Budget | Use the latest published and effective ad limits, remaining capacity, scope ceilings and applicable shared caps. Stop when the authorised room runs out. |
+| Video | Among these ten brands, only Starbucks (64 segment rows), Samsung (44) and Cursor (44) have video metrics. Only their six MP4s are included. Each study uses its own request’s visible intervals. Starbucks labels estimates between boundaries. |
+
 ## Trace a decision
 
 Choose a case ID in its project README. The [main](../data/marketing_requests.csv) or [sample](../data/sample_marketing_requests.csv) request gives the budget, success event, quality test and cutoff. The brief supplies the campaign context. Dates belong to the exercise.

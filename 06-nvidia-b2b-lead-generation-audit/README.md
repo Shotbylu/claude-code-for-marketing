@@ -8,7 +8,7 @@
 
 [**Read the case study**](CASE_STUDY.md) · [Review trail](outputs/audit.csv) · [Campaign brief](../data/campaign_briefs/nvidia.md)
 
-HackerRank exercise · 19 August 2026 · [`case_55`](../data/marketing_requests.csv) · [`case_260`](../data/marketing_requests.csv)
+HackerRank exercise · data as of 19 August 2026 · [`case_55`](../data/marketing_requests.csv) · [`case_260`](../data/marketing_requests.csv)
 
 ![Final review versus pending downloads across the two briefs](outputs/downloads.png)
 

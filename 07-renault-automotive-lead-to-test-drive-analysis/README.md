@@ -8,7 +8,7 @@
 
 [**Read the case study**](CASE_STUDY.md) · [Regional and combined funnels](outputs/funnel.csv) · [Campaign brief](../data/campaign_briefs/renault.md)
 
-HackerRank exercise · 13 April 2026 · [`case_18`](../data/sample_marketing_requests.csv)
+HackerRank exercise · data as of 13 April 2026 · [`case_18`](../data/sample_marketing_requests.csv)
 
 ![Loss between each pair of funnel stages](outputs/loss.png)
 

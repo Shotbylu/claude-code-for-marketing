@@ -8,7 +8,7 @@
 
 [**Read the case study**](CASE_STUDY.md) · [Second-by-second viewing notes and estimates](outputs/seconds.csv) · [Campaign brief](../data/campaign_briefs/starbucks.md)
 
-HackerRank exercise · 5 June 2026 · [`case_01`](../data/sample_marketing_requests.csv)
+HackerRank exercise · data as of 5 June 2026 · [`case_01`](../data/sample_marketing_requests.csv)
 
 ![Seattle pickup video retention at observed time boundaries](outputs/retention.png)
 

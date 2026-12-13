@@ -1,6 +1,8 @@
 # Cursor | Developer Acquisition Strategy
 
-**Performance marketing** · HackerRank exercise · 21 October 2026
+**Performance marketing** · HackerRank exercise · data as of 21 October 2026
+
+> **In short:** The cheapest ads failed the quality check. I put **USD 152 of USD 188 (about R2,650 of R3,280)** behind the next-best ads and held the rest.
 
 ## Which developer acquisition ads can scale?
 

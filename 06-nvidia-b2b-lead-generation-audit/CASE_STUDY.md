@@ -1,6 +1,8 @@
 # NVIDIA | B2B Lead Generation Audit
 
-**Conversion tracking** · HackerRank exercise · 19 August 2026
+**Conversion tracking** · HackerRank exercise · data as of 19 August 2026
+
+> **In short:** Two dashboards showed zero downloads. One zero was real and the other was a report still waiting for review, so pausing both campaigns would have been a mistake.
 
 ## Did the guide campaign really deliver zero downloads?
 

@@ -4,11 +4,11 @@
 |---|---|
 | **Project** | Developer Acquisition Strategy |
 | **Core skill** | Performance marketing |
-| **One-line result** | Both regional cost leaders failed the test-quality check. The next best pair can take USD 152 of USD 188. |
+| **One-line result** | Both cheapest ads failed the quality check. The next-best pair can take USD 152 (about R2,650) of the USD 188 budget. |
 
 [**Read the case study**](CASE_STUDY.md) · [Review costs and retention](outputs/review_cost.csv) · [Campaign brief](../data/campaign_briefs/cursor.md)
 
-HackerRank exercise · 21 October 2026 · [`case_30`](../data/sample_marketing_requests.csv)
+HackerRank exercise · data as of 21 October 2026 · [`case_30`](../data/sample_marketing_requests.csv)
 
 ![Cost of passing reviews and guardrail results by market](outputs/cost.png)
 

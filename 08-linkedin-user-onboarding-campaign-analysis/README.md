@@ -4,11 +4,11 @@
 |---|---|
 | **Project** | User Onboarding Campaign Analysis |
 | **Core skill** | Growth marketing |
-| **One-line result** | Texas recorded 126 first publications at USD 5.82 each, against 90 at USD 8.15 in New York. |
+| **One-line result** | Texas: 126 first campaigns at USD 5.82 (about R102) each. New York: 90 at USD 8.15 (about R142). |
 
 [**Read the case study**](CASE_STUDY.md) · [Onboarding by state](outputs/activation.csv) · [Campaign brief](../data/campaign_briefs/linkedin.md)
 
-HackerRank exercise · 25 August 2026 · [`case_207`](../data/marketing_requests.csv)
+HackerRank exercise · data as of 25 August 2026 · [`case_207`](../data/marketing_requests.csv)
 
 ![Share of drafts reaching verified publication in each state](outputs/activation.png)
 

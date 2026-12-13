@@ -8,7 +8,7 @@
 
 [**Read the case study**](CASE_STUDY.md) · [Reconciliation by delivery](outputs/reconciliation.csv) · [Campaign brief](../data/campaign_briefs/fanout.md)
 
-HackerRank exercise · 9 April 2026 · [`case_135`](../data/marketing_requests.csv)
+HackerRank exercise · data as of 9 April 2026 · [`case_135`](../data/marketing_requests.csv)
 
 ![First cross-posts before and after removing superseded reports](outputs/outcomes.png)
 

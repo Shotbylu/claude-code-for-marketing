@@ -8,7 +8,7 @@
 
 [**Read the case study**](CASE_STUDY.md) · [Comparison records](outputs/arms.csv) · [Campaign brief](../data/campaign_briefs/ramp.md)
 
-HackerRank exercise · 16 January 2026 · [`case_48`](../data/marketing_requests.csv) · [`case_250`](../data/marketing_requests.csv)
+HackerRank exercise · data as of 16 January 2026 · [`case_48`](../data/marketing_requests.csv) · [`case_250`](../data/marketing_requests.csv)
 
 ![Reported cost per attended qualified demo for four randomised arms](outputs/cost.png)
 

@@ -10,7 +10,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
-FOLDERS = sorted(ROOT.glob("[0-9][0-9]-*"))
+# Exercise studies have a spend plan; real client work (study 11) has no source databases to check.
+FOLDERS = sorted(p for p in ROOT.glob("[0-9][0-9]-*") if (p / "outputs" / "plan.csv").is_file())
 assert len(FOLDERS) == 10
 
 
@@ -137,7 +138,7 @@ def main():
         check_reports(db,rows)
         check_plan(rows,table(i,"plan"),examples)
         decisions.update(rows.case_id)
-    for doc in [ROOT/"README.md", *ROOT.glob("[0-9][0-9]-*/*.md")]:
+    for doc in [ROOT/"README.md", *ROOT.glob("*/*.md")]:
         for href in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
             if "://" not in href and not href.startswith("#"):
                 assert (doc.parent/href.split("#")[0]).exists(), (doc,href)

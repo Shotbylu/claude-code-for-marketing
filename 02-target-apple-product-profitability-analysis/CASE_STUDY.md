@@ -1,6 +1,8 @@
 # Target | Apple Product Profitability Analysis
 
-**Commercial analytics** · HackerRank exercise · 11 and 16 December 2026
+**Commercial analytics** · HackerRank exercise · data as of 11 and 16 December 2026
+
+> **In short:** The cheaper ad isn't always the profitable one. AirPods earned **USD 480 (about R8,380)** more profit than the Apple Watch ad, which had the lower cost per sale.
 
 ## Which Apple ad makes the strongest commercial case?
 

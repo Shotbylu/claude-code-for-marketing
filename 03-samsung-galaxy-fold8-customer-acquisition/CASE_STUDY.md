@@ -1,6 +1,8 @@
 # Samsung | Galaxy Fold8 Customer Acquisition
 
-**Paid media optimisation** · HackerRank exercise · 21 March 2026
+**Paid media optimisation** · HackerRank exercise · data as of 21 March 2026
+
+> **In short:** One phone ad worked in both states. The cheaper rivals had more than double the allowed product returns, so I didn't fund them.
 
 ## Can one Fold8 ad cover both markets?
 

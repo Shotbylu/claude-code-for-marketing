@@ -1,6 +1,8 @@
 # LinkedIn | User Onboarding Campaign Analysis
 
-**Growth marketing** · HackerRank exercise · 25 August 2026
+**Growth marketing** · HackerRank exercise · data as of 25 August 2026
+
+> **In short:** Texas cost **USD 5.82 (about R102)** per business that published its first campaign, against **USD 8.15 (about R142)** in New York. New York got more clicks, but fewer businesses published.
 
 ## Which market turns interest into a first campaign?
 

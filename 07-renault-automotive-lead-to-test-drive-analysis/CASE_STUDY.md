@@ -1,6 +1,8 @@
 # Renault | Automotive Lead-to-Test-Drive Analysis
 
-**Funnel optimisation** · HackerRank exercise · 13 April 2026
+**Funnel optimisation** · HackerRank exercise · data as of 13 April 2026
+
+> **In short:** The ads got 46,376 impressions, 962 clicks, 294 test-drive bookings and 89 test drives. The biggest loss came before the click, so the ad itself is the first fix.
 
 ## Where does the test-drive funnel lose the most people?
 

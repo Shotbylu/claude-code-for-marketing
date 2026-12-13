@@ -4,11 +4,11 @@
 |---|---|
 | **Project** | Multi-Market Campaign Planning |
 | **Core skill** | Budget allocation |
-| **One-line result** | Two approved placements take USD 77 each, leaving USD 17 unallocated from a USD 171 brief. |
+| **One-line result** | Two approved audiences take USD 77 (about R1,340) each, leaving USD 17 of a USD 171 budget unspent. |
 
 [**Read the case study**](CASE_STUDY.md) · [Audience and eligibility checks](outputs/placement_review.csv) · [Campaign brief](../data/campaign_briefs/ikea.md)
 
-HackerRank exercise · 17 January 2026 · [`case_02`](../data/sample_marketing_requests.csv)
+HackerRank exercise · data as of 17 January 2026 · [`case_02`](../data/sample_marketing_requests.csv)
 
 ![Conditional New York and Chicago split and reserve](outputs/budget.png)
 

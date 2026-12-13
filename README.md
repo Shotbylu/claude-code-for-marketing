@@ -1,18 +1,32 @@
-# Paid media & performance marketing portfolio
+# Lungelo Sibisi · Paid media & performance marketing
 
-I’m Lungelo Sibisi, a paid media and performance marketing specialist working in South Africa. I use GA4 and Looker Studio for measurement and reporting, and SQL and Python to check which results justify the next spend decision. These ten studies show how I evaluate creative, acquisition costs, attribution and budget limits. The dataset uses USD. I apply the same principles to campaigns priced in South African rand (ZAR).
+**I turn ad spend into leads and sales, and I can show which rand did the work.** I'm a paid media and performance marketing specialist in South Africa with 4 years across automotive, B2B, energy, mining and education. I plan campaigns on Meta, Google, LinkedIn and TikTok, set up the tracking, and read the results in GA4, Looker Studio, SQL and Python.
 
-**About the data** · These are independent analyses of HackerRank marketing exercises using real brand names. The figures describe the supplied scenarios. They are independent portfolio work and make no claim about live brand performance.
+[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Portfolio PDF](resources/Lungelo-Sibisi-Portfolio.pdf) · [70-second walkthrough](walkthrough/starbucks.mp4) · [Dashboard data](dashboard/README.md)
 
-## Three decisions to explore
+## Results from my own campaigns
 
-- [Target](02-target-apple-product-profitability-analysis/CASE_STUDY.md) · The cheaper Apple Watch ad lost to AirPods by **USD 480** after media costs in one brief.
-- [Starbucks](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · A single second of the pickup video accounted for **36 of 73** recorded CTA clicks. I would test that shot first.
-- [Fanout](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md) · Replacing a superseded report reduced the cross-post count from **212 to 120** and changed which ad deserved the budget.
+| Where | What I delivered |
+|---|---|
+| [Mazda Southern Africa](real-work/CASE_STUDY.md) | **210 test-drive enquiries and 140 dealer leads** in 3 months from Google Ads and Local SEO |
+| [Mazda Southern Africa](real-work/CASE_STUDY.md) | **R20 million a year** in budget managed across 4 agencies, with **93%** accurate conversion tracking |
+| [B2B training provider](11-b2b-training-lead-generation/CASE_STUDY.md) | **85 B2B leads at R340 each** in 3 months, with an **18%** lift in landing-page conversion |
+
+## What the ten exercise studies show
+
+Ten brands, ten questions a marketing team asks before spending more. Each study ends in a clear spending decision, backed by SQL and Python that anyone can rerun.
+
+![The order-ahead shot drew 36 of 73 clicks in one second of the Starbucks video](04-starbucks-video-creative-performance-analysis/outputs/clicks.png)
+
+- [Target](02-target-apple-product-profitability-analysis/CASE_STUDY.md) · The cheaper ad isn't always the profitable one. AirPods earned **USD 480 (about R8,380)** more profit than the Apple Watch ad.
+- [Starbucks](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · One second of video drew **36 of 73** clicks. I'd test that shot as the opener. [Watch the walkthrough](walkthrough/starbucks.mp4) ([transcript](walkthrough/transcript.md)).
+- [Fanout](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md) · Double counting inflated results from **120 to 212** and pointed the budget at the wrong ad.
+
+**About the data** · Studies 01 to 10 are my independent analyses of HackerRank marketing exercises that use real brand names. The figures describe the exercise scenarios, not the brands' real performance. Amounts are in USD as supplied. Rand figures use R17.46 per USD (SARB reference rate, 10 December 2026). Study 11 and the Mazda page are my own client work.
 
 ## Project index
 
-Open a project for both charts, the SQL and the results. The last column goes directly to the one-page decision.
+Open a project for its charts, SQL and results. The last column goes straight to the one-page decision.
 
 | # | Brand | Project | Core skill | Case study |
 |---|---|---|---|---|
@@ -26,25 +40,13 @@ Open a project for both charts, the SQL and the results. The last column goes di
 | 08 | LinkedIn | [User Onboarding Campaign Analysis](08-linkedin-user-onboarding-campaign-analysis/) | Growth marketing | [Read](08-linkedin-user-onboarding-campaign-analysis/CASE_STUDY.md) |
 | 09 | Fanout | [Marketing Attribution and Reporting Audit](09-fanout-marketing-attribution-and-reporting-audit/) | Data reconciliation | [Read](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md) |
 | 10 | Cursor | [Developer Acquisition Strategy](10-cursor-developer-acquisition-strategy/) | Performance marketing | [Read](10-cursor-developer-acquisition-strategy/CASE_STUDY.md) |
+| 11 | Training provider (client work) | [B2B Training Lead Generation](11-b2b-training-lead-generation/) | Paid social and conversion optimisation | [Read](11-b2b-training-lead-generation/CASE_STUDY.md) |
 
 ## Data and method
 
-The repository includes eight SQLite databases, 30 [campaign briefs](data/campaign_briefs/), 500 [requests](data/marketing_requests.csv), 37 [sample requests](data/sample_marketing_requests.csv) and the supplied response files. The studies use **14 independent requests**. Each has its own cutoff, success event and budget. Spending proposals are separate scenarios.
+The exercise studies draw on eight SQLite databases, 30 [campaign briefs](data/campaign_briefs/) and 14 independent requests, each with its own cutoff, success event and budget. I count only the qualifying outcome, use the latest version of each report, check quality limits before ranking on cost and stop when the authorised budget runs out.
 
-**Settlement is the main limitation.** A result is confirmed only if its report was available and its explicit `settles_on` date was on or before the request’s `as_of` date. Later settlements are pending and cannot affect the decision. A missing date leaves settlement unverified. Every populated outcome-stage row and every populated secondary numerator in this snapshot lacks that date. The strict view therefore has no date-confirmed cost per outcome and releases no spend.
-
-The [worked examples](data/sample_output.csv) treat populated reports with blank dates as usable. I present that **conditional view** in the case studies and charts. It excludes pending reviews and future reports. Every project keeps the two views separate in `outputs/results.csv` and `outputs/plan.csv`. Require dated confirmation before acting on any proposal.
-
-| Check | How it works |
-|---|---|
-| Scope | Match request, campaign, brand, scope and ad. Keep ineligible records visible for audit and exclude them from the buy. |
-| Attribution | Use the latest visible revision for each delivery and event. Count only the requested qualifying outcome. Keep a measured zero distinct from an unknown result. |
-| Unit cost | Divide total spend by total qualifying outcomes for the same cohort. A zero or missing count has no unit cost. Target’s net event already deducts returns and cancellations. |
-| Quality | Divide the secondary numerator by its denominator, multiply by 100 and apply the request’s operator and limit before rounding. Flag the cost leader if it fails. |
-| Budget | Use the latest published and effective ad limits, remaining capacity, scope ceilings and applicable shared caps. Stop when the authorised room runs out. |
-| Video | Among these ten brands, only Starbucks (64 segment rows), Samsung (44) and Cursor (44) have video metrics. Only their six MP4s are included. Each study uses its own request’s visible intervals. Starbucks labels estimates between boundaries. |
-
-The [shared SQL](portfolio/base.sql) implements the reporting rules. [Reading the outputs](portfolio/README.md) explains the columns, assumptions and checks.
+The supplied reports lack settlement dates, so every spending plan is conditional on dated confirmation. [Reading the outputs](portfolio/README.md) sets out the settlement rule, the checks and the columns. The [shared SQL](portfolio/base.sql) implements them.
 
 ## How to run
 

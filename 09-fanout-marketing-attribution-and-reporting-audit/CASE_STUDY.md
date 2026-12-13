@@ -1,6 +1,8 @@
 # Fanout | Marketing Attribution and Reporting Audit
 
-**Data reconciliation** · HackerRank exercise · 9 April 2026
+**Data reconciliation** · HackerRank exercise · data as of 9 April 2026
+
+> **In short:** Counting every report version inflated results from 120 to 212 and changed which ad looked best. After removing double counting, a different ad deserves the budget.
 
 ## Why did the reported winner change?
 
