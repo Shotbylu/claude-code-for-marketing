@@ -1,0 +1,12 @@
+start_s,end_s,shot,plays_at_end,retention_pct,retention_basis,cta_clicks,click_basis,segment_ids
+0,1,Drink extended,1016.6667,86.158192,estimated,4.6666667,estimated,video-segment_01
+1,2,Coffee break headline,853.33333,72.316384,estimated,4.6666667,estimated,video-segment_01
+2,3,Headline to phone,690,58.474576,observed,4.6666667,estimated,video-segment_01
+3,4,Order ahead in the app,580,49.152542,observed,36,observed,video-segment_02
+4,5,Phone to pickup picker,540.78947,45.829616,estimated,3.9473684,estimated,video-segment_471
+5,6,Pickup time selector,501.57895,42.50669,estimated,3.9473684,estimated,video-segment_471
+6,7,Slot options,462.36842,39.183764,estimated,3.9473684,estimated,video-segment_471
+7,8,Slot selected,425.92063,36.094969,estimated,3.8835183,estimated,video-segment_471 | video-segment_472
+8,9,Download and join,400.52381,33.942696,estimated,3.6281179,estimated,video-segment_472
+9,10,Download and join,375.12698,31.790422,estimated,3.6281179,estimated,video-segment_472
+10,10.005,End card,375,31.779661,observed,0.01814059,estimated,video-segment_472

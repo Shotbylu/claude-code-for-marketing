@@ -1,0 +1,4 @@
+region,views,clicks,bookings,drives,spend_usd,impression_loss_pct,click_loss_pct,booking_loss_pct,booking_to_drive_pct,cpa_usd
+Combined,46376,962,294,89,565,97.925651,69.438669,69.727891,30.272109,6.3483146
+Greater London,24107,505,132,45,287,97.905173,73.861386,65.909091,34.090909,6.3777778
+West Midlands,22269,457,162,44,278,97.94782,64.551422,72.839506,27.160494,6.3181818

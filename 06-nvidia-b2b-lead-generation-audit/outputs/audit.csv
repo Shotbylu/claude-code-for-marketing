@@ -1,0 +1,5 @@
+case_id,as_of,ad_id,delivery_id,forms,dashboard_display,dashboard_id,review_id,review_due,outcome_id,outcome_reported,outcome_status,measurement_definition,reported_outcomes,confirmed_outcomes,spend_usd,cpa_usd,guardrail_pct,finding
+case_55,2026-08-19,ad_46,delivery_828,725,0,outcome-report_1664,outcome-report_1660,2026-08-18,outcome-report_1661,2026-08-19,undated,Final unique qualifying outcomes after reconciliation.,0,,266.9,,5.5172414,final zero after review
+case_55,2026-08-19,ad_47,delivery_829,565,,,,,outcome-report_1659,2026-08-11,undated,,60,,316.95,5.2825,5.3097345,reported downloads
+case_260,2026-08-19,ad_46,delivery_1010,290,0,outcome-report_2086,outcome-report_2082,2026-08-23,outcome-report_2082,2026-08-16,pending,Qualification review still open for this cohort.,,,160.35,,5.5172414,await review
+case_260,2026-08-19,ad_47,delivery_1011,226,,,,,outcome-report_2081,2026-08-11,undated,,36,,190.41,5.2891667,5.3097345,reported downloads

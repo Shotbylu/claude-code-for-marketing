@@ -1,0 +1,3 @@
+case_id,region,scope_id,ad_id,budget_usd,shared_cap_usd,scope_cap_usd,ad_cap_usd,remaining_capacity,capacity_estimate_usd,conditional_usd,strict_usd,cost_usd,guardrail_pct,strict_balance_usd,case_balance_usd
+case_250,Northeast,scope_175,ad_161,130,,130,,,,130,0,3.8808,19.090909,130,0
+case_48,Northeast,scope_173,ad_160,130,,130,,,,130,0,3.4236,19.2,130,0

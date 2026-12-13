@@ -1,0 +1,33 @@
+case_id,scope_id,region,eligible,ad_id,media_path,segment_report_id,delivery_id,segment_start_ms,segment_end_ms,playbacks_at_start,playbacks_at_end,cta_clicks,reported_on,initial_plays,first_ms,retained_pct,lost,clicks_per_100_starts,clicks_per_second,file_seconds
+case_30,scope_27,Northeast,1,ad_135,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_379,delivery_485,0,3212,671,494,0,2026-10-13,671,0,73.621461,177,0,0,27.862
+case_30,scope_27,Northeast,1,ad_135,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_380,delivery_485,3212,7132,494,348,1,2026-10-13,671,0,51.862891,146,0.20242915,0.25510204,27.862
+case_30,scope_27,Northeast,1,ad_137,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_381,delivery_486,0,3712,796,399,3,2026-10-12,796,0,50.125628,397,0.37688442,0.80818966,26.368
+case_30,scope_27,Northeast,1,ad_137,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_382,delivery_486,3712,10260,399,172,6,2026-10-12,796,0,21.60804,227,1.5037594,0.91631032,26.368
+case_30,scope_27,Northeast,1,ad_136,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_383,delivery_487,0,3712,1019,574,5,2026-10-12,1019,0,56.329735,445,0.49067713,1.3469828,26.368
+case_30,scope_27,Northeast,1,ad_136,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_384,delivery_487,3712,10260,574,192,1,2026-10-12,1019,0,18.842002,382,0.17421603,0.15271839,26.368
+case_30,scope_27,Northeast,1,ad_138,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_385,delivery_488,0,3212,712,481,5,2026-10-13,712,0,67.55618,231,0.70224719,1.5566625,27.862
+case_30,scope_27,Northeast,1,ad_138,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_386,delivery_488,3212,7132,481,328,2,2026-10-13,712,0,46.067416,153,0.41580042,0.51020408,27.862
+case_30,scope_116,Munich,0,ad_135,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_387,delivery_489,0,3212,712,475,9,2026-10-12,712,0,66.713483,237,1.2640449,2.8019925,27.862
+case_30,scope_116,Munich,0,ad_135,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_388,delivery_489,3212,7132,475,384,27,2026-10-12,712,0,53.932584,91,5.6842105,6.8877551,27.862
+case_30,scope_116,Munich,0,ad_138,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_389,delivery_490,0,3212,1021,848,12,2026-10-14,1021,0,83.055828,173,1.1753183,3.73599,27.862
+case_30,scope_116,Munich,0,ad_138,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_390,delivery_490,3212,7132,848,678,13,2026-10-14,1021,0,66.405485,170,1.5330189,3.3163265,27.862
+case_30,scope_116,Munich,0,ad_137,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_391,delivery_491,0,3712,1040,545,47,2026-10-12,1040,0,52.403846,495,4.5192308,12.661638,26.368
+case_30,scope_116,Munich,0,ad_137,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_392,delivery_491,3712,10260,545,309,17,2026-10-12,1040,0,29.711538,236,3.1192661,2.5962126,26.368
+case_30,scope_116,Munich,0,ad_136,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_393,delivery_492,0,3712,606,394,20,2026-10-13,606,0,65.016502,212,3.30033,5.387931,26.368
+case_30,scope_116,Munich,0,ad_136,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_394,delivery_492,3712,10260,394,162,17,2026-10-13,606,0,26.732673,232,4.3147208,2.5962126,26.368
+case_30,scope_71,West Coast,1,ad_136,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_395,delivery_493,0,3712,460,255,2,2026-10-13,460,0,55.434783,205,0.43478261,0.5387931,26.368
+case_30,scope_71,West Coast,1,ad_136,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_396,delivery_493,3712,10260,255,165,3,2026-10-13,460,0,35.869565,90,1.1764706,0.45815516,26.368
+case_30,scope_71,West Coast,1,ad_135,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_397,delivery_494,0,3212,920,638,3,2026-10-13,920,0,69.347826,282,0.32608696,0.93399751,27.862
+case_30,scope_71,West Coast,1,ad_135,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_398,delivery_494,3212,7132,638,523,3,2026-10-13,920,0,56.847826,115,0.47021944,0.76530612,27.862
+case_30,scope_71,West Coast,1,ad_138,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_399,delivery_495,0,3212,1104,891,8,2026-10-14,1104,0,80.706522,213,0.72463768,2.49066,27.862
+case_30,scope_71,West Coast,1,ad_138,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_400,delivery_495,3212,7132,891,616,12,2026-10-14,1104,0,55.797101,275,1.3468013,3.0612245,27.862
+case_30,scope_71,West Coast,1,ad_137,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_401,delivery_496,0,3712,872,468,14,2026-10-14,872,0,53.669725,404,1.6055046,3.7715517,26.368
+case_30,scope_71,West Coast,1,ad_137,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_402,delivery_496,3712,10260,468,203,11,2026-10-14,872,0,23.279817,265,2.3504274,1.6799023,26.368
+case_30,scope_03,Singapore,0,ad_137,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_403,delivery_497,0,3712,677,360,7,2026-10-14,677,0,53.175775,317,1.0339734,1.8857759,26.368
+case_30,scope_03,Singapore,0,ad_137,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_404,delivery_497,3712,10260,360,134,23,2026-10-14,677,0,19.793205,226,6.3888889,3.5125229,26.368
+case_30,scope_03,Singapore,0,ad_135,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_405,delivery_498,0,3212,737,568,1,2026-10-14,737,0,77.069199,169,0.13568521,0.3113325,27.862
+case_30,scope_03,Singapore,0,ad_135,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_406,delivery_498,3212,7132,568,450,7,2026-10-14,737,0,61.058345,118,1.2323944,1.7857143,27.862
+case_30,scope_03,Singapore,0,ad_136,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_407,delivery_499,0,3712,806,578,20,2026-10-14,806,0,71.712159,228,2.4813896,5.387931,26.368
+case_30,scope_03,Singapore,0,ad_136,media/cursor/demo-first-review-1533986461599660.mp4,video-segment_408,delivery_499,3712,10260,578,380,5,2026-10-14,806,0,47.146402,198,0.8650519,0.76359194,26.368
+case_30,scope_03,Singapore,0,ad_138,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_409,delivery_500,0,3212,710,546,0,2026-10-12,710,0,76.901408,164,0,0,27.862
+case_30,scope_03,Singapore,0,ad_138,media/cursor/review-agent-work-faster-1594766782215046.mp4,video-segment_410,delivery_500,3212,7132,546,419,3,2026-10-12,710,0,59.014085,127,0.54945055,0.76530612,27.862

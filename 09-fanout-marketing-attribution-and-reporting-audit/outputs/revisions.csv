@@ -1,0 +1,4 @@
+delivery_id,ad_id,report_id,reported_on,count,rev,measurement_definition
+delivery_898,ad_58,outcome-report_1823,2026-02-14,92,2,
+delivery_898,ad_58,outcome-report_1826,2026-02-21,52,1,"Signed review replacing the cumulative snapshot. Exclusions include one channel never confirms, or repeated runs by the same workspace."
+delivery_899,ad_61,outcome-report_1825,2026-02-14,68,1,

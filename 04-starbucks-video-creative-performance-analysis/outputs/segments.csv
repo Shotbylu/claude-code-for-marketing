@@ -1,0 +1,5 @@
+case_id,scope_id,region,eligible,ad_id,media_path,segment_report_id,delivery_id,segment_start_ms,segment_end_ms,playbacks_at_start,playbacks_at_end,cta_clicks,reported_on,initial_plays,first_ms,retained_pct,lost,clicks_per_100_starts,clicks_per_second,file_seconds
+case_01,scope_29,Seattle,1,ad_13,media/starbucks/scheduled-pickup-1094349916323568.mp4,video-segment_01,delivery_03,0,3000,1180,690,14,2026-05-28,1180,0,58.474576,490,1.1864407,4.6666667,10.006
+case_01,scope_29,Seattle,1,ad_13,media/starbucks/scheduled-pickup-1094349916323568.mp4,video-segment_02,delivery_03,3000,4000,690,580,36,2026-05-28,1180,0,49.152542,110,5.2173913,36,10.006
+case_01,scope_29,Seattle,1,ad_13,media/starbucks/scheduled-pickup-1094349916323568.mp4,video-segment_471,delivery_03,4000,7800,580,431,15,2026-05-28,1180,0,36.525424,149,2.5862069,3.9473684,10.006
+case_01,scope_29,Seattle,1,ad_13,media/starbucks/scheduled-pickup-1094349916323568.mp4,video-segment_472,delivery_03,7800,10005,431,375,8,2026-05-28,1180,0,31.779661,56,1.8561485,3.6281179,10.006

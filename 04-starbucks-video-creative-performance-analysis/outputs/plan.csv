@@ -1,0 +1,3 @@
+case_id,region,scope_id,ad_id,budget_usd,shared_cap_usd,scope_cap_usd,ad_cap_usd,remaining_capacity,capacity_estimate_usd,conditional_usd,strict_usd,cost_usd,guardrail_pct,strict_balance_usd,case_balance_usd
+case_01,Seattle,scope_29,ad_13,180,,110,,,,110,0,6,3.3333333,180,15
+case_01,Boston,scope_110,ad_12,180,,70,55,12,108,55,0,9,4,180,15

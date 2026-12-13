@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.mplconfig/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+data/media/*
+!data/media/starbucks/
+!data/media/samsung/
+!data/media/cursor/

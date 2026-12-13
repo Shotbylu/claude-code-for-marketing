@@ -1,0 +1,7 @@
+stage,event,deliveries
+funnel,landing_engaged_session,1
+funnel,landing_page_session,1
+funnel,outbound_click,3
+funnel,sandbox_campaign_draft_created,68
+funnel,sandbox_completion_dashboard_rows,2
+outcome,verified_first_sandbox_campaign_published,68

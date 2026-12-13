@@ -1,0 +1,4 @@
+case_id,region,scope_id,ad_id,budget_usd,shared_cap_usd,scope_cap_usd,ad_cap_usd,remaining_capacity,capacity_estimate_usd,conditional_usd,strict_usd,cost_usd,guardrail_pct,strict_balance_usd,case_balance_usd
+case_03,Chicago,scope_76,ad_06,185,,73,,,,73,0,4.2666667,4.1666667,185,112
+case_36,Twin Cities,scope_1379,ad_09,125,,125,,,,125,0,4.788,3.6144578,125,0
+case_532,Twin Cities,scope_1441,ad_11,125,,125,,,,125,0,6.570625,3.8461538,125,0

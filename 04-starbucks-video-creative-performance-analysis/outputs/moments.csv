@@ -1,0 +1,5 @@
+segment_report_id,delivery_id,start_s,end_s,playbacks_at_start,playbacks_at_end,retained_pct,lost,loss_pct,cta_clicks,click_share_pct,clicks_per_second,clicks_per_100_starts
+video-segment_01,delivery_03,0,3,1180,690,58.474576,490,41.525424,14,19.178082,4.6666667,1.1864407
+video-segment_02,delivery_03,3,4,690,580,49.152542,110,15.942029,36,49.315068,36,5.2173913
+video-segment_471,delivery_03,4,7.8,580,431,36.525424,149,25.689655,15,20.547945,3.9473684,2.5862069
+video-segment_472,delivery_03,7.8,10.005,431,375,31.779661,56,12.993039,8,10.958904,3.6281179,1.8561485

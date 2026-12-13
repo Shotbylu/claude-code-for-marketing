@@ -1,0 +1,3 @@
+case_id,region,scope_id,ad_id,budget_usd,shared_cap_usd,scope_cap_usd,ad_cap_usd,remaining_capacity,capacity_estimate_usd,conditional_usd,strict_usd,cost_usd,guardrail_pct,strict_balance_usd,case_balance_usd
+case_10,California,scope_42,ad_41,177,,103,,,,103,0,4.5714286,6.6666667,177,0
+case_10,Texas,scope_36,ad_41,177,,77,,,,74,0,4.9230769,7.1428571,177,0

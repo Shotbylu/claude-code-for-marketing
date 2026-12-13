@@ -1,0 +1,16 @@
+region,scope_id,age_band,eligible,ad_id,delivery_id,reported_outcomes,cpa_usd,cost_rank,numerator,denominator,guardrail_pct,reported_decision,scope_cap_usd
+Chicago,scope_40,18+,1,ad_05,delivery_15,20,3.6,1,5,25,20,fails,77
+Chicago,scope_40,18+,1,ad_04,delivery_16,19,3.9473684,2,1,20,5,clears,77
+Chicago,scope_40,18+,1,ad_01,delivery_18,13,4.7692308,3,1,14,7.1428571,clears,77
+Chicago,scope_40,18+,1,ad_02,delivery_17,16,5.125,4,,17,,pending,77
+Chicago,scope_40,18+,1,ad_03,delivery_19,10,5.8,5,1,11,9.0909091,fails,77
+Chicago,scope_35,18–24,0,ad_03,delivery_20,30,2.1,1,7,37,18.918919,ineligible,
+Chicago,scope_35,18–24,0,ad_02,delivery_21,27,2.7777778,2,1,28,3.5714286,ineligible,
+Chicago,scope_35,18–24,0,ad_05,delivery_22,24,2.8333333,3,1,25,4,ineligible,
+Chicago,scope_35,18–24,0,ad_04,delivery_24,19,3.1052632,4,1,20,5,ineligible,
+Chicago,scope_35,18–24,0,ad_01,delivery_23,21,3.2380952,5,1,22,4.5454545,ineligible,
+New York City,scope_54,18+,1,ad_05,delivery_06,19,2.7368421,1,1,20,5,clears,77
+New York City,scope_54,18+,1,ad_02,delivery_05,21,3.2380952,2,5,26,19.230769,fails,77
+New York City,scope_54,18+,1,ad_03,delivery_08,13,5,3,1,14,7.1428571,clears,77
+New York City,scope_54,18+,1,ad_04,delivery_07,16,5.125,4,,17,,pending,77
+New York City,scope_54,18+,1,ad_01,delivery_09,8,9.875,5,1,9,11.111111,fails,77
