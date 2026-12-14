@@ -1,8 +1,10 @@
-# Starbucks | Which shot should open the ad?
+# ChatGPT for Marketing | Which Starbucks shot should open the ad?
 
 Lungelo Sibisi · 70 seconds · Creative strategy · HackerRank exercise
 
-The captions below follow the video. The original instrumental score carries no spoken content.
+[Watch the video](starbucks.mp4) · [Try the prompt](../prompts/README.md#starbucks) · [Read the edit brief](../04-starbucks-video-creative-performance-analysis/CASE_STUDY.md)
+
+I asked ChatGPT to explain the decision in under 90 seconds. It produced this captioned walkthrough from the Seattle viewing data and the Boston quality check. The captions below follow the video. The original instrumental score carries no spoken content.
 
 **00:00.00**  One second of this Starbucks ad drew nearly half its call-to-action clicks.
 

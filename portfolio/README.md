@@ -1,6 +1,10 @@
-# Reading the outputs
+# How ChatGPT checked the marketing data
 
 [Portfolio](../README.md) · [Reporting SQL](base.sql) · [Runner](core.py) · [Checks](../verify.py)
+
+I asked ChatGPT to make every recommendation traceable to the underlying reports. It wrote and ran the queries and Python scripts in this repository. This page documents the rules behind the charts, recommendations and dashboard.
+
+**Start with one decision.** In [Fanout](../09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md), the first count of 92 fell to 52 after review. Adding both versions would overstate conversions. Check the [report history](../09-fanout-marketing-attribution-and-reporting-audit/outputs/revisions.csv) against the [final table](../09-fanout-marketing-attribution-and-reporting-audit/outputs/reconciliation.csv) to see which ad won.
 
 ## Data and settlement rule
 
@@ -8,7 +12,7 @@ The repository includes eight SQLite databases, 30 [campaign briefs](../data/cam
 
 **Settlement is the main limitation.** A result is confirmed only if its report was available and its explicit `settles_on` date was on or before the request’s `as_of` date. Later settlements are pending and cannot affect the decision. A missing date leaves settlement unverified. Every populated outcome-stage row and every populated secondary numerator in this snapshot lacks that date. The strict view therefore has no date-confirmed cost per outcome and releases no spend.
 
-The [worked examples](../data/sample_output.csv) treat populated reports with blank dates as usable. I present that **conditional view** in the case studies and charts. It excludes pending reviews and future reports. Every project keeps the two views separate in `outputs/results.csv` and `outputs/plan.csv`. Require dated confirmation before acting on any proposal.
+The [worked examples](../data/sample_output.csv) treat populated reports with blank dates as usable. ChatGPT used that **conditional view** in the case studies and charts. It excludes pending reviews and future reports. Every project keeps the two views separate in `outputs/results.csv` and `outputs/plan.csv`. Require dated confirmation before acting on any proposal.
 
 | Check | How it works |
 |---|---|
@@ -47,7 +51,7 @@ The plan selects one qualifying ad per scope. Each case funds its best measured 
 - `conditional_usd` uses the reported view. `case_balance_usd` is that request’s balance, repeated for reference on each line. Read it once per request.
 - `strict_usd` releases only planned amounts supported by explicitly settled outcome and quality reports. `strict_balance_usd` is the remaining budget. The current snapshot supports no strict releases.
 - A scope cap or ad ceiling applies to the next booking. Historical spend is the basis for cost comparisons and is not deducted from that allowance.
-- The only positive explicit remaining capacity in the selected records is Boston text in case 01. I interpret 12 as outcome slots, consistent with the worked answer. At USD 9 per order, the **estimated** capacity equivalent is USD 108. The USD 55 ad ceiling binds first. A blank capacity adds no separate count limit.
+- The only positive explicit remaining capacity in the selected records is Boston text in case 01. The analysis treats 12 as outcome slots, consistent with the worked answer. At USD 9 per order, the **estimated** capacity equivalent is USD 108. The USD 55 ad ceiling binds first. A blank capacity adds no separate count limit.
 - Shared caps and signed unit terms in requests are applied only to their own briefs. Separate cases cannot be added together to create a larger budget.
 
 ## Video and attribution limits

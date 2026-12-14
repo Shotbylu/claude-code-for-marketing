@@ -1,53 +1,70 @@
-# Lungelo Sibisi | Paid media and performance marketing
+# ChatGPT for Marketing
 
-I plan paid search and social campaigns in South Africa and track which ads bring in leads.<br>
-At [Mazda Southern Africa](real-work/CASE_STUDY.md), my Google Ads and local search work generated **210 test-drive enquiries and 140 dealer leads in three months**.<br>
-At [Initium Venture Solutions](11-b2b-training-lead-generation/CASE_STUDY.md), I generated **85 B2B leads at R340 per lead** and improved landing-page conversion by **18%**.
+**A marketing portfolio by [Lungelo Sibisi](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · Paid media specialist · South Africa**
 
-[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Portfolio PDF](resources/Lungelo-Sibisi-Portfolio.pdf) · [Watch the 70-second walkthrough](walkthrough/starbucks.mp4) · [Looker Studio dashboard](https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC)
+I used ChatGPT to do all the analysis and execution for this portfolio. I chose the marketing problems, supplied the data and set the rules for what would count as a result. Working through Codex, ChatGPT wrote and ran the SQL and Python, analysed the ads, drafted copy, built media plans and produced the charts, dashboard and video walkthrough.
 
-## Which shot should open the Starbucks ad?
+[Browse the 10 briefs](#project-index) · [Try the prompts](prompts/README.md) · [Watch the 70-second walkthrough](walkthrough/starbucks.mp4) · [Portfolio PDF](resources/Lungelo-Sibisi-Portfolio.pdf) · [CV](resources/Lungelo-Sibisi-CV.pdf)
 
-**Test the order-ahead screen first.** In this exercise, 490 of 1,180 playbacks ended in the first three seconds. The next second accounted for 36 of 73 recorded clicks. I would test the new opening against the original and compare cost per fulfilled order while keeping seven-day uninstalls at or below 10%.
+## Which second of a Starbucks ad would ChatGPT move?
 
-![The one-second order-ahead shot drew 36 clicks. The three-second opening drew 14.](04-starbucks-video-creative-performance-analysis/outputs/clicks.png)
+> **My brief**
+>
+> Starbucks: second-by-second video retention and CTA-click analysis, tie to the real video files, recommend an opening-shot change with a timestamp.
 
-[Read the Starbucks case](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · [Video transcript](walkthrough/transcript.md)
+**ChatGPT recommended opening with the phone screen at 00:03.** In the Seattle exercise, 490 of 1,180 playbacks ended before that shot. The next second drew 36 of the 73 recorded clicks.
 
-[View the dashboard results without signing in](dashboard/README.md) · In Looker Studio, filter by Starbucks and select **fails** to see why the cheaper Boston video missed the quality check.
+![The order-ahead screen drew 36 clicks in one second. The opening three seconds drew 14.](04-starbucks-video-creative-performance-analysis/outputs/clicks.png)
 
-## Two more decisions
+**The next step is an A/B test.** Swap the first second with the phone shot and keep everything else fixed. Keep the new cut only if it lowers the cost of a fulfilled first app order and seven-day uninstalls stay at or below 10%.
 
-- [Target](02-target-apple-product-profitability-analysis/CASE_STUDY.md) · **AirPods earned $480 (about R8,380) more after ad costs** in one comparison, even though the Watch ad cost less per sale.
-- [Fanout](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md) · **Removing double counting changed the winning ad.** The corrected report showed 120 first cross-posts instead of 212.
-
-I use GA4 and Looker Studio for reporting, and SQL and Python to check the numbers. The first ten studies use HackerRank exercise data. They describe scenarios involving real brands. The training and Mazda results come from my own work. Dollar figures are USD. Approximate rand amounts use a fixed illustration of R17.46 per dollar.
+[See the edit instructions](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) · [Check the four measured intervals](04-starbucks-video-creative-performance-analysis/outputs/moments.csv) · [Read the video transcript](walkthrough/transcript.md)
 
 ## Project index
 
-Open a project for its charts, SQL and results. The last column goes straight to the one-page decision.
+The ten projects below use HackerRank marketing exercises. I used exercise briefs about real brands and sample data to explore decisions a marketer makes at work. The recommendations are proposals. No live ads were placed or budgets spent for these exercises.
 
-| # | Brand | Project | Core skill | Case study |
+Open a brand for my assignment, a reusable prompt and the charts. Open the deliverable to see ChatGPT’s response and the evidence behind it.
+
+| # | Brand | Marketing skill | What ChatGPT produced | Key finding |
 |---|---|---|---|---|
-| 01 | Ramp | [B2B Demo Conversion Optimisation](01-ramp-b2b-demo-conversion-optimisation/) | A/B testing | [Read](01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md) |
-| 02 | Target | [Apple Product Profitability Analysis](02-target-apple-product-profitability-analysis/) | Commercial analytics | [Read](02-target-apple-product-profitability-analysis/CASE_STUDY.md) |
-| 03 | Samsung | [Galaxy Fold8 Customer Acquisition](03-samsung-galaxy-fold8-customer-acquisition/) | Paid media optimisation | [Read](03-samsung-galaxy-fold8-customer-acquisition/CASE_STUDY.md) |
-| 04 | Starbucks | [Video Creative Performance Analysis](04-starbucks-video-creative-performance-analysis/) | Creative strategy | [Read](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) |
-| 05 | IKEA | [Multi-Market Campaign Planning](05-ikea-multi-market-campaign-planning/) | Budget allocation | [Read](05-ikea-multi-market-campaign-planning/CASE_STUDY.md) |
-| 06 | NVIDIA | [B2B Lead Generation Audit](06-nvidia-b2b-lead-generation-audit/) | Conversion tracking | [Read](06-nvidia-b2b-lead-generation-audit/CASE_STUDY.md) |
-| 07 | Renault | [Automotive Lead-to-Test-Drive Analysis](07-renault-automotive-lead-to-test-drive-analysis/) | Funnel optimisation | [Read](07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md) |
-| 08 | LinkedIn | [User Onboarding Campaign Analysis](08-linkedin-user-onboarding-campaign-analysis/) | Growth marketing | [Read](08-linkedin-user-onboarding-campaign-analysis/CASE_STUDY.md) |
-| 09 | Fanout | [Marketing Attribution and Reporting Audit](09-fanout-marketing-attribution-and-reporting-audit/) | Data reconciliation | [Read](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md) |
-| 10 | Cursor | [Developer Acquisition Strategy](10-cursor-developer-acquisition-strategy/) | Performance marketing | [Read](10-cursor-developer-acquisition-strategy/CASE_STUDY.md) |
-| 11 | Training provider (client work) | [B2B Training Lead Generation](11-b2b-training-lead-generation/) | Paid social and conversion optimisation | [Read](11-b2b-training-lead-generation/CASE_STUDY.md) |
+| 01 | [Ramp](01-ramp-b2b-demo-conversion-optimisation/) | A/B testing | [Rollout brief](01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md) | 100 attended demos against 44 at equal spend. |
+| 02 | [Target](02-target-apple-product-profitability-analysis/) | Commercial analytics | [Product selection](02-target-apple-product-profitability-analysis/CASE_STUDY.md) | AirPods earned $480 (about R8,380) more after media in one brief. |
+| 03 | [Samsung](03-samsung-galaxy-fold8-customer-acquisition/) | Paid media optimisation | [Regional media plan](03-samsung-galaxy-fold8-customer-acquisition/CASE_STUDY.md) | One creative passed the return check in both states. |
+| 04 | [Starbucks](04-starbucks-video-creative-performance-analysis/) | Creative strategy | [Video edit brief](04-starbucks-video-creative-performance-analysis/CASE_STUDY.md) | One second drew 36 of 73 clicks. Test it as the opener. |
+| 05 | [IKEA](05-ikea-multi-market-campaign-planning/) | Budget allocation | [Budget split](05-ikea-multi-market-campaign-planning/CASE_STUDY.md) | Two $77 placements leave $17 (about R300) unallocated. |
+| 06 | [NVIDIA](06-nvidia-b2b-lead-generation-audit/) | Conversion tracking | [Tracking audit](06-nvidia-b2b-lead-generation-audit/CASE_STUDY.md) | Only one of two reported zeroes justified a pause. |
+| 07 | [Renault](07-renault-automotive-lead-to-test-drive-analysis/) | Funnel optimisation | [Ad and dealer copy](07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md) | The Midlands booked 30 more drives than London but delivered one fewer. |
+| 08 | [LinkedIn](08-linkedin-user-onboarding-campaign-analysis/) | Growth marketing | [Onboarding copy test](08-linkedin-user-onboarding-campaign-analysis/CASE_STUDY.md) | Texas delivered 36 more first publications on fewer clicks. |
+| 09 | [Fanout](09-fanout-marketing-attribution-and-reporting-audit/) | Data reconciliation | [Corrected performance report](09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md) | Removing a superseded count changed the winning ad. |
+| 10 | [Cursor](10-cursor-developer-acquisition-strategy/) | Performance marketing | [Scaling recommendation](10-cursor-developer-acquisition-strategy/CASE_STUDY.md) | Both cost leaders exceeded the 16% failure limit. |
+
+## From campaign files to a dashboard
+
+ChatGPT combined 113 ad deliveries into a [single reporting table](dashboard/portfolio_results.csv). Try filtering to **Starbucks** and then **fails**. The Boston video cost $6 per first order (about R105), but its 12% uninstall rate exceeded the 10% limit. The cheaper order came with a reason to pause.
+
+[Interactive Looker Studio dashboard](https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC) · [See results without signing in](dashboard/README.md) · [Inspect the export script](dashboard/export.py)
+
+## How I use ChatGPT with my own marketing experience
+
+I work in paid search, paid social and reporting with GA4 and Looker Studio. These campaign results come from my professional experience. ChatGPT’s role here was to analyse the figures I supplied and present them for this portfolio.
+
+- **[B2B training provider](11-b2b-training-lead-generation/)** · I generated 85 leads at R340 each in three months. ChatGPT used four anonymised figures to [draft a client update](11-b2b-training-lead-generation/CASE_STUDY.md) and explain why the totals alone cannot identify the best channel.
+- **[Mazda Southern Africa](real-work/CASE_STUDY.md)** · My work generated 210 test-drive enquiries and 140 dealer leads in three months. ChatGPT used the summary to outline how to check whether those two counts describe the same customers.
+
+[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [Public CV](resources/Lungelo-Sibisi-CV.pdf) · [Download the portfolio](resources/Lungelo-Sibisi-Portfolio.pdf)
 
 ## Data and method
 
-The exercise studies draw on eight SQLite databases, 30 [campaign briefs](data/campaign_briefs/) and 14 independent requests, each with its own cutoff, success event and budget. I count only the qualifying outcome, use the latest version of each report, check quality limits before ranking on cost and stop when the authorised budget runs out.
+ChatGPT worked with eight SQLite databases and 14 independent requests. Each request defines its own outcome, deadline, quality limit and budget. Only Starbucks, Samsung and Cursor have video segment data among the ten selected brands.
 
-[How I treated settlement dates and missing evidence](portfolio/README.md) · [Shared SQL](portfolio/base.sql)
+The source reports lack settlement dates for the populated figures. The plans show what the supplied worked examples would allow. **No proposed spend has dated confirmation.** Dollar figures are USD. Approximate rand figures use a fixed illustrative R17.46 per dollar.
+
+[How ChatGPT handled attribution and missing dates](portfolio/README.md) · [Shared SQL](portfolio/base.sql) · [Verification checks](verify.py)
 
 ## How to run
+
+The analysis runs locally without a ChatGPT subscription or an API key. The scripts reproduce the numbers and charts. The prompts let you explore the marketing decisions separately.
 
 With [uv](https://github.com/astral-sh/uv) installed, run this command from the repository root.
 

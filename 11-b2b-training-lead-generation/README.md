@@ -1,14 +1,32 @@
-# 11  /  South African training provider
+# Training provider | How much can four campaign figures tell a client?
+
+[ChatGPT for Marketing](../README.md) · Lungelo Sibisi · Client reporting
 
 | **Brand** | Accredited training provider (anonymised) |
 |---|---|
 | **Project** | B2B Training Lead Generation |
 | **Core skill** | Paid social and conversion optimisation |
-| **One-line result** | I generated 85 B2B leads in three months at R340 per lead. Landing-page conversion improved by 18%. |
+| **One-line result** | 85 leads at R340 each imply about R28,900 in spend. Channel profitability is still unknown. |
+
+## The assignment
+
+My later reporting brief, summarised
+
+> Prepare a client update from my anonymised training campaign totals.
+
+I ran this campaign. ChatGPT used my summary to calculate the estimates, build the charts and draft a client update.
 
 [**Read the case study**](CASE_STUDY.md) · [Campaign summary](campaign.csv) · [Results and calculations](outputs/results.csv)
 
 **Real client work** · Freelance paid media and digital marketing consultant · South Africa · ZAR
+
+## Try this prompt
+
+Use the anonymised campaign totals to prepare a short client update. Separate reported numbers from calculations. Show the arithmetic, explain the limits and tell sales what to collect before a budget increase.
+
+[Files and instructions](../prompts/README.md#training-provider) · [Main evidence table](outputs/results.csv) · [ChatGPT’s recommendation](CASE_STUDY.md)
+
+## What the data shows
 
 ![85 reported B2B leads across Meta and LinkedIn over three months, at R340 per lead](outputs/leads.png)
 

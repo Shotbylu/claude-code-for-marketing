@@ -1,16 +1,22 @@
-# Samsung | Galaxy Fold8 Customer Acquisition
+# Samsung | Can the same Fold8 video work in two states?
 
-**Paid media optimisation** · HackerRank exercise · data as of 21 March 2026
+[ChatGPT for Marketing](../README.md) · **Paid media optimisation** · HackerRank exercise · data as of 21 March 2026
 
-> **Use the group chat ad in both states. It was the only option that cleared both return checks.**
+> **The group chat ad cleared the 8% return limit in both states. Each cheaper alternative reached 19.05%.**
 
-## Can one Fold8 ad cover both markets?
+Lungelo Sibisi directed the exercise. ChatGPT performed the analysis and drafted this regional media plan.
 
-**Use the group chat ad in both states, subject to settlement.** The cheapest alternatives each returned 4 of 21 reviewed orders, more than double the 8% limit. The next dollar belongs in Texas once California reaches its cap.
+## Media plan
+
+Prepare the group chat creative for both states. Set California to $103 and Texas to $74. If a further dollar becomes available, check Texas first. Its remaining room is $3, while California is full.
+
+## The return check
+
+The cheapest alternatives each returned 4 of 21 reviewed orders, more than double the 8% limit. A stronger viewing figure alone would have favoured a different ad in Texas.
 
 ## What each state would buy
 
-I used the approved switcher households in case 10. A sale counts once per eligible household when its paid, fulfilled order survives the return window. I divided media spend by these retained orders and checked each local return cohort separately.
+ChatGPT used the approved switcher households in case 10. A sale counts once per eligible household when its paid, fulfilled order survives the return window. The analysis divided media spend by these retained orders and checked each local return cohort separately.
 
 | State · scope | Ad | Spend (USD) | Kept | USD per order | Returns | Call |
 |---|---|---:|---:|---:|---:|---|
@@ -30,3 +36,5 @@ The [Quick Share video](../data/media/samsung/fold8-quick-share-2640137879781161
 **Attribution and quality.** California ad 43 and Texas ad 45 still had pending return reports on 21 March. Neither can change the decision. Published figures lack settlement dates, so the split follows the worked examples and requires dated confirmation.
 
 [Charts](README.md) · [Acquisition by market](outputs/acquisition.csv) · [Source records](outputs/results.csv) · [Spend plan](outputs/plan.csv) · [SQL](queries.sql)
+
+[See the assignment, prompt and charts](README.md) · [Reuse the workflow](../prompts/README.md#samsung)

@@ -1,4 +1,8 @@
-# Paid media dashboard
+# ChatGPT for Marketing | Paid media dashboard
+
+[Lungelo Sibisi](../README.md) · Reporting and campaign planning · HackerRank exercises
+
+I asked ChatGPT to show where the money went and which placements could qualify for another booking. It combined ten project exports, checked that the joins preserved spend and clicks, and built the report in Looker Studio. Start with the figures below or open the report to filter by brand and decision.
 
 [Open the interactive Looker Studio report](https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC)
 
@@ -32,7 +36,7 @@ The 113 exercise deliveries generated **40,903 clicks** on **$16,749.11 (R292,43
 
 ## Which ads could receive another booking?
 
-Choose **Starbucks** in the brand filter. The four deliveries cost **$324** and generated **644 clicks**. Set the decision filter to **fails**. The remaining Boston video cost **$72** and received **168 clicks**. It generated first orders for $6 each, but 12% of reviewed customers uninstalled the app against a 10% ceiling. [See the booking decision](../04-starbucks-video-creative-performance-analysis/CASE_STUDY.md).
+In Looker Studio, choose **Starbucks** in the brand filter. The four deliveries cost **$324** and generated **644 clicks**. Set the decision filter to **fails**. The remaining Boston video cost **$72** and received **168 clicks**. It generated first orders for $6 each, but 12% of reviewed customers uninstalled the app against a 10% ceiling. [See the booking decision](../04-starbucks-video-creative-performance-analysis/CASE_STUDY.md).
 
 Reset both filters to see the full exercise sample. The table shows media spend and clicks by brand. The bar chart groups historical spend by the decision on a future booking. The filters apply to both views. Costs in rand use the fixed illustrative conversion below.
 
@@ -46,6 +50,12 @@ Reset both filters to see the full exercise sample. The table shows media spend 
 | zero outcomes | The latest report records no qualifying conversions. |
 
 The dashboard includes 113 exercise deliveries across 14 independent requests. Historical totals describe the sample. The budgets belong to separate briefs, and the different success events cannot be added into a meaningful conversion total. The real training campaign is excluded. [Read the settlement assumptions](../portfolio/README.md).
+
+## Try this reporting prompt
+
+> Using the attached portfolio_results.csv, group historical spend and clicks by brand, then by booking decision. Reconcile both totals to the file. For Starbucks, explain why the Boston video failed despite its lower order cost. Distinguish eligibility for the next booking from money actually committed.
+
+[Get the reporting file](portfolio_results.csv) · [See the transformation](export.py)
 
 ## Source fields
 

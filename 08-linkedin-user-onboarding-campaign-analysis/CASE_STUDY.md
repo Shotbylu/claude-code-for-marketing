@@ -1,16 +1,26 @@
-# LinkedIn | User Onboarding Campaign Analysis
+# LinkedIn | Which market got more teams to publish a first campaign?
 
-**Growth marketing** · HackerRank exercise · data as of 25 August 2026
+[ChatGPT for Marketing](../README.md) · **Growth marketing** · HackerRank exercise · data as of 25 August 2026
 
-> **Prioritise Texas. A first publication cost $5.82 (about R102) there and $8.15 (about R142) in New York.**
+> **A first publication cost $5.82 (about R102) in Texas and $8.15 (about R142) in New York.**
 
-## Which market turns interest into a first campaign?
+Lungelo Sibisi directed the exercise. ChatGPT performed the analysis and drafted this onboarding copy test.
 
-**Prioritise Texas.** New York drew 727 more clicks at equal spend, but Texas delivered 36 more first publications. The largest opportunity in New York is helping teams finish their first draft.
+## Two versions for New York
+
+**A · Instruction first**  Publish your first sandbox campaign. Practise the steps before you go live.
+
+**B · Benefit first**  Practise the steps before you go live. Publish your first sandbox campaign.
+
+Keep “Try the campaign exercise” on both buttons. Assign eligible teams at random and measure the first verified publication per organisation.
+
+## Why the click leader lost
+
+New York drew 727 more clicks at equal spend, but Texas delivered 36 more first publications. The largest opportunity in New York is helping teams finish their first draft.
 
 ## Define activation before comparing costs
 
-The [event inventory](outputs/event_inventory.csv) contains no LinkedIn install event. In case 207, activation is the first verified sandbox campaign published per eligible organisation. I followed impressions, clicks, drafts and publications separately for each scope.
+The [event inventory](outputs/event_inventory.csv) contains no LinkedIn install event. In case 207, activation is the first verified sandbox campaign published per eligible organisation. ChatGPT followed impressions, clicks, drafts and publications separately for each scope.
 
 | Measure | Texas · 1394 | New York · 1395 |
 |---|---:|---:|
@@ -33,3 +43,5 @@ The Texas creative mentions moving from draft to published, but the regions, ads
 **Attribution and quality.** Both rates passed. The failure metric has its own reviewed numerator. It cannot be inferred by subtracting publications from drafts. Numeric reports lack settlement dates, so this conditional plan uses the worked examples. Require dated confirmation and exclude pending reports.
 
 [Charts](README.md) · [Onboarding by state](outputs/activation.csv) · [Source records](outputs/results.csv) · [Spend plan](outputs/plan.csv) · [SQL](queries.sql)
+
+[See the assignment, prompt and charts](README.md) · [Reuse the workflow](../prompts/README.md#linkedin)

@@ -1,16 +1,12 @@
-# Mazda Southern Africa | Dealer lead generation
+# Mazda Southern Africa | How would you verify a dealer lead?
 
-**Real work** · Digital Marketing Specialist · 2025 to now
+[ChatGPT for Marketing](../README.md) · Lungelo Sibisi · Digital Marketing Specialist · Professional experience
 
-> **In short:** In three months, Google Ads and Local SEO brought Mazda dealers **210 test-drive enquiries and 140 dealer leads**, within a budget of **R20 million a year**.
+**My campaigns generated 210 test-drive enquiries and 140 dealer leads in three months.** Can I report a 67% conversion rate from enquiry to dealer lead?
 
-The ten exercise studies use supplied data. This page covers campaigns I run myself, using the same method: define the outcome that matters, measure it accurately, and move spend to what works. The figures are the ones on my CV. Client data, account access and dashboards remain confidential. For my B2B lead generation work (85 leads at R340 each), see [study 11](../11-b2b-training-lead-generation/CASE_STUDY.md).
+**ChatGPT’s answer was to keep the two counts separate.** The summary does not establish whether the 140 leads came from the 210 enquiries. A conversion rate needs matched records from the same group and a defined follow-up period.
 
-## Mazda Southern Africa: from search to the dealer floor
-
-**The goal.** Bring local buyers to a test drive at their nearest Mazda dealer.
-
-**What I did**
+## What I did at Mazda
 
 - Ran multi-location Google Ads and Local SEO for the dealer network. I refined local targeting and Google Business Profiles.
 - Built search ads with sitelinks that take buyers straight to test drives, brochures, price lists and offers across the BT-50, CX-30 and CX-3 ranges.
@@ -28,13 +24,12 @@ The ten exercise studies use supplied data. This page covers campaigns I run mys
 | Reporting time saved | **5 hours a week** |
 | Budget managed | **R5 million a quarter (R20 million a year)** across 4 agencies, on time and within limits |
 
-## The same discipline as the exercises
+## The reporting check ChatGPT proposed
 
-| In my campaigns | In the ten studies |
-|---|---|
-| Count a lead only when it reaches the CRM | [Count only the qualifying outcome](../09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md) |
-| Track spend against approved limits | [Stop when the authorised budget runs out](../05-ikea-multi-market-campaign-planning/CASE_STUDY.md) |
-| Test copy and creative, scale the winner | [A/B test one change at a time](../01-ramp-b2b-demo-conversion-optimisation/CASE_STUDY.md) |
-| Follow the funnel from click to test drive | [Find where the funnel loses people](../07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md) |
+1. Define what makes an enquiry a dealer lead and how long a dealer has to accept it.
+2. Match each enquiry to its dealer and CRM record within that period. Count each qualifying enquiry once, even if the CRM contains several follow-ups.
+3. Report unmatched enquiries and leads from other sources separately. Only then divide matched, accepted enquiries by eligible enquiries in the same period.
 
-[Back to the portfolio](../README.md) · [LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [Portfolio PDF](../resources/Lungelo-Sibisi-Portfolio.pdf)
+The figures above come from my professional record. ChatGPT prepared the reporting proposal from those aggregates. The repository contains no private CRM records or live dealer data.
+
+[Compare the Renault exercise](../07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md) · [Read the anonymised B2B report](../11-b2b-training-lead-generation/CASE_STUDY.md) · [Back to the portfolio](../README.md)

@@ -1,16 +1,22 @@
-# Ramp | B2B Demo Conversion Optimisation
+# Ramp | Which opening line got more buyers to attend a demo?
 
-**A/B testing** · HackerRank exercise · data as of 16 January 2026
+[ChatGPT for Marketing](../README.md) · **A/B testing** · HackerRank exercise · data as of 16 January 2026
 
-> **Keep the new opener. It brought in 100 attended demos instead of 44 for the same spend.**
+> **The new opener cut cost per attended demo by 56%, even though bookings fell.**
 
-## Should the team ship the new opening line?
+Lungelo Sibisi directed the exercise. ChatGPT performed the analysis and drafted this rollout brief.
 
-**Ship the opener for Northeast finance leads once the reports are confirmed.** Retire the original there. The controlled test generated 100 attended demos against 44 at the same spend. A second comparison changed the button as well, so it cannot tell us whether a new button helped.
+## Copy brief
+
+Keep “See which team owns a charge before your next AI-spend review.” above the existing body copy and keep “Learn More”. For the next test, hold that opener fixed and change only the button to “See Details”.
+
+## What the controlled test isolated
+
+For Northeast finance leads, keep the new opening once the reports are confirmed. The controlled test generated 100 attended demos against 44 at the same spend. A second comparison changed the button as well, so it cannot tell us whether a new button helped.
 
 ## What changed
 
-Both tests randomly split the eligible LinkedIn feed audience. Within each comparison the dates, placement, asset, offer, original body copy and spend were fixed. I counted one attended Token Spend Management demo per qualifying company. A booking alone earned no credit.
+Both tests randomly split the eligible LinkedIn feed audience. Within each comparison the dates, placement, asset, offer, original body copy and spend were fixed. ChatGPT counted one attended Token Spend Management demo per qualifying company. A booking alone earned no credit.
 
 | Test and ad | Change | Spend (USD) | Attended | USD per demo | Reviewed no-shows |
 |---|---|---:|---:|---:|---:|
@@ -28,3 +34,5 @@ In `ab-test_250` the treatment also replaced “Learn More” with “See Detail
 **Attribution and quality.** All four reviewed no-show rates cleared the 20% maximum. The winning opener was only 0.80 percentage points inside it. Numeric reports have no settlement date, so these are conditional findings under the worked examples. Require dated confirmation before spending and exclude pending reviews.
 
 [Charts](README.md) · [Comparison records](outputs/arms.csv) · [Source records](outputs/results.csv) · [Spend plan](outputs/plan.csv) · [SQL](queries.sql)
+
+[See the assignment, prompt and charts](README.md) · [Reuse the workflow](../prompts/README.md#ramp)

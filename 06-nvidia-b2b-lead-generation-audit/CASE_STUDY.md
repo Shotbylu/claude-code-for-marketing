@@ -1,16 +1,22 @@
-# NVIDIA | B2B Lead Generation Audit
+# NVIDIA | When does zero mean the campaign failed?
 
-**Conversion tracking** · HackerRank exercise · data as of 19 August 2026
+[ChatGPT for Marketing](../README.md) · **Conversion tracking** · HackerRank exercise · data as of 19 August 2026
 
-> **Pause the ad with a final zero. Wait for the open review before deciding on the other one.**
+> **One zero followed a completed review. The other still had four days left to run.**
 
-## Did the guide campaign really deliver zero downloads?
+Lungelo Sibisi directed the exercise. ChatGPT performed the analysis and drafted this tracking audit.
+
+## Dashboard labels
+
+Use “0 qualifying guide deliveries • review complete” for the reviewed count and “Awaiting review • due 23 August” for the open one. Leave both cost fields blank. A zero denominator and a missing denominator need different explanations.
+
+## What the two reports actually say
 
 **One zero survived reconciliation. The other was a placeholder.** Both dashboards displayed zero for ad 46 on 19 August. Only case 55 had a completed review. Pausing both campaigns on that display alone would treat an open measurement window as a failed launch.
 
 ## Follow the event trail
 
-I matched each Northeast delivery to its form submissions, any dashboard display, the signed download event and the separate guide delivery failure report. A qualifying download is the first confirmed guide delivery following an eligible attributed click.
+ChatGPT matched each Northeast delivery to its form submissions, any dashboard display, the signed download event and the separate guide delivery failure report. A qualifying download is the first confirmed guide delivery following an eligible attributed click.
 
 | Case · ad | Forms | Reported downloads | Spend (USD) | USD per download | Delivery failures |
 |---|---:|---:|---:|---:|---:|
@@ -28,3 +34,5 @@ Reconcile eligible click, form and guide delivery IDs before blaming creative. A
 **Attribution and quality.** All four failure rates clear 8%, which says little about qualification. In each separate USD 120 request, ad 47 has a USD 60 ceiling. Hold the other USD 60 under the worked-example convention. All numeric rows, including the final zero, lack their own settlement date. Strict confirmation therefore remains unavailable.
 
 [Charts](README.md) · [Review trail](outputs/audit.csv) · [Source records](outputs/results.csv) · [Spend plan](outputs/plan.csv) · [SQL](queries.sql)
+
+[See the assignment, prompt and charts](README.md) · [Reuse the workflow](../prompts/README.md#nvidia)
