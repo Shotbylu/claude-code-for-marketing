@@ -4,7 +4,7 @@
 
 By [Lungelo Sibisi](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · Paid media specialist · South Africa
 
-[Site](https://shotbylu.github.io/claude-code-for-marketing/) · [Playbook](playbook/README.md) · [The kit](#use-the-kit) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [70-second walkthrough](walkthrough/transcript.md)
+[Site](https://shotbylu.github.io/claude-code-for-marketing/) · [Playbook](playbook/README.md) · [The kit](#use-the-kit) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Design portfolio](resources/Lungelo-Sibisi-Portfolio.pdf) · [70-second walkthrough](walkthrough/transcript.md)
 
 ## What this is
 
@@ -113,7 +113,7 @@ I work in paid search, paid social and reporting with GA4 and Looker Studio. The
 - **[Mazda Southern Africa](real-work/CASE_STUDY.md):** 210 test-drive enquiries and 140 dealer leads in three months. The two counts may not describe the same customers, so the case study shows how to match them before quoting a conversion rate.
 - **[B2B training provider](11-b2b-training-lead-generation/CASE_STUDY.md):** 85 leads at R340 each in three months. The case study shows what four summary figures can and cannot tell a client.
 
-[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [CV](resources/Lungelo-Sibisi-CV.pdf)
+[LinkedIn](https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/) · [CV](resources/Lungelo-Sibisi-CV.pdf) · [Design portfolio](resources/Lungelo-Sibisi-Portfolio.pdf)
 
 ## Data and method
 
