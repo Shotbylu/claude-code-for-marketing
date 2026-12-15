@@ -1,6 +1,6 @@
 # Cursor | Which developer ads can scale without sacrificing quality?
 
-[ChatGPT for Marketing](../README.md) · Lungelo Sibisi · Scaling recommendation
+[Claude Code for Marketing](../README.md) · Lungelo Sibisi · Scaling recommendation
 
 | **Brand** | Cursor |
 |---|---|
@@ -10,11 +10,11 @@
 
 ## The assignment
 
-[My original brief](../prompts/README.md)
+[My original brief](../playbook/README.md#cursor)
 
 > Cursor: developer acquisition cost per outcome plus video retention, with a scaling recommendation inside guardrails.
 
-ChatGPT analysed the exercise data and prepared the recommendation below.
+Codex built the first analysis of the exercise data. Claude Code then audited it, corrected the claims and rewrote the recommendation below.
 
 [**Read the case study**](CASE_STUDY.md) · [Review costs and retention](outputs/review_cost.csv) · [Campaign brief](../data/campaign_briefs/cursor.md)
 
@@ -24,7 +24,7 @@ HackerRank exercise · data as of 21 October 2026 · [`case_30`](../data/sample_
 
 Compare cost per first passing review in each region. Reject ads above the starter-test failure limit even if video retention is strong. Return a capped spend plan and one line of copy to test.
 
-[Files and instructions](../prompts/README.md#cursor) · [Main evidence table](outputs/review_cost.csv) · [ChatGPT’s recommendation](CASE_STUDY.md)
+[Files and instructions](../playbook/README.md#cursor) · [Main evidence table](outputs/review_cost.csv) · [The recommendation](CASE_STUDY.md)
 
 ## What the data shows
 
@@ -36,6 +36,6 @@ Compare cost per first passing review in each region. Reject ads above the start
 
 Run `python 10-cursor-developer-acquisition-strategy/analysis.py` from the [repository root](../README.md#how-to-run). The [Python script](analysis.py) runs the [shared cutoff rules](../portfolio/base.sql), [segment query](../portfolio/video.sql) and [project SQL](queries.sql) against read-only copies.
 
-The [delivery ledger](outputs/results.csv) links each result to its source reports. The [spend plan](outputs/plan.csv) separates conditional recommendations from strictly date-confirmed spend. Numeric reports lack explicit settlement dates. [See the reporting convention](../portfolio/README.md).
+The [delivery ledger](outputs/results.csv) links each result to its source reports. The [spend plan](outputs/plan.csv) separates conditional recommendations from strictly date-confirmed spend. Numeric reports lack explicit settlement dates. [See the reporting convention](../portfolio/README.md). Claude Code's audit notes for this study are in [How Claude Code checked this](CASE_STUDY.md#how-claude-code-checked-this).
 
 [Explore all ten marketing exercises](../README.md#project-index)

@@ -1,6 +1,8 @@
 """Combine the ten delivery ledgers and spend plans into one flat table for Looker Studio."""
 from pathlib import Path
+from types import SimpleNamespace
 import re
+import sys
 
 import pandas as pd
 
@@ -36,6 +38,51 @@ table.to_csv(OUT, index=False, lineterminator="\n")
 print(f"Wrote {len(table)} rows to {OUT.relative_to(ROOT)}")
 
 
+def draw_overview(data):
+    """dashboard/overview.png: how every delivery in the ten exercises ended against its quality limit."""
+    sys.path.insert(0, str(ROOT))
+    from matplotlib.patches import Patch
+    from portfolio.figures import CONTEXT, FAIL, INK, PASS, PENDING_FILL, canvas, finish
+
+    groups = [("Pass", ["clears"], PASS), ("Fails", ["fails"], FAIL), ("Pending", ["pending"], PENDING_FILL),
+              ("No decision", ["ineligible", "closed", "zero outcomes"], CONTEXT)]
+    assert set(data.decision) == {d for _, ds, _ in groups for d in ds}, "A new decision needs a group"
+    counts = data.groupby(["study", "brand", "decision"]).size().unstack(fill_value=0).reset_index()
+    sums = {name: int(sum(data.decision.eq(d).sum() for d in ds)) for name, ds, _ in groups}
+    study = SimpleNamespace(folder=Path("00-portfolio"), brand="Portfolio", out=OUT.parent)
+    fig, ax = canvas(study, f"{sums['Pass']} of {len(data)} deliveries Pass their limit; {sums['Fails']} Fail, "
+                     f"{sums['Pending']} are Pending", f"Deliveries by quality-limit decision, count · "
+                     f"{data.study.nunique()} exercises, one row per ad delivery",
+                     "No decision = ineligible, closed or zero-outcome deliveries, which get no quality verdict.",
+                     left=.15, height=7.6, source=f"Source: dashboard/portfolio_results.csv · {len(data)} "
+                     f"deliveries across {data.study.nunique()} exercises")
+    fig.texts[0].set_text("PORTFOLIO · ALL TEN EXERCISES")
+    for y, row in enumerate(counts.itertuples()):
+        left = 0
+        for name, ds, colour in groups:
+            n = int(sum(getattr(row, d.replace(" ", "_"), 0) for d in ds))
+            if not n:
+                continue
+            ax.barh(y, n, left=left, height=.62, color=colour, edgecolor="white" if name != "Pending" else CONTEXT,
+                    hatch="//" if name == "Pending" else None, lw=1 if name != "Pending" else 0)
+            ax.text(left + n/2, y, str(n), ha="center", va="center", size=10, weight="bold",
+                    color="white" if name in ("Pass", "Fails") else INK)
+            left += n
+        ax.text(left + .4, y, f"{left} deliveries", va="center", size=10, color=INK)
+    ax.set_yticks(range(len(counts)), [f"{r.study:02d}   {r.brand}" for r in counts.itertuples()], size=10.5, color=INK)
+    ax.set_ylim(len(counts) - .4, -1.25)
+    ax.set_xlim(0, counts.drop(columns=["study", "brand"]).sum(axis=1).max() + 5)
+    ax.grid(axis="x", color="#E3E8EE", lw=.8)
+    ax.set_xlabel("Deliveries (count)", color="#5B6B7B", size=10.5, labelpad=8)
+    ax.legend([Patch(facecolor=c, edgecolor=CONTEXT if n == "Pending" else c, hatch="//" if n == "Pending" else None)
+               for n, _, c in groups], [f"{n}  {sums[n]}" for n, _, _ in groups], ncol=4, frameon=False,
+              loc="upper left", bbox_to_anchor=(0, 1.0), fontsize=10.5, handlelength=1.2, columnspacing=2)
+    finish(study, fig, "overview")
+
+
+draw_overview(table)
+
+
 def summary_lines(data):
     """Publish the same figures in GitHub for readers without Google access."""
     totals = data[["spend_usd", "spend_zar", "clicks"]].sum()
@@ -44,7 +91,7 @@ def summary_lines(data):
         "## Where did the spend go?",
         "",
         f"The {len(data)} exercise deliveries generated **{totals.clicks:,.0f} clicks** "
-        f"on **${totals.spend_usd:,.2f} (R{totals.spend_zar:,.2f})** in spend. "
+        f"on **${totals.spend_usd:,.2f} (R{totals.spend_usd * ZAR_PER_USD:,.0f})** in spend. "
         f"Ads that qualified for another booking accounted for **{eligible / totals.spend_usd:.1%}** "
         "of that spend.",
         "",
@@ -53,7 +100,7 @@ def summary_lines(data):
         grouped = data.groupby(field)[["spend_usd", "spend_zar", "clicks"]].sum()
         lines.extend([f"| {label} | Spend (USD) | Spend (ZAR) | Clicks |", "|---|---:|---:|---:|"])
         for row in grouped.sort_values("spend_usd", ascending=False).itertuples():
-            lines.append(f"| {row.Index} | ${row.spend_usd:,.2f} | R{row.spend_zar:,.2f} | {row.clicks:,} |")
+            lines.append(f"| {row.Index} | ${row.spend_usd:,.2f} | R{row.spend_usd * ZAR_PER_USD:,.0f} | {row.clicks:,} |")
         lines.append("")
     return "\n".join(lines)
 

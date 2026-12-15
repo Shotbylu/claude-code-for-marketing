@@ -1,4 +1,4 @@
--- Source: one anonymised summary row from the consultant's campaign record.
+-- Source: one summary row of figures from the owner's CV and campaign records.
 -- The first four columns are reported figures. No lead-level data is included.
 SELECT
     leads,

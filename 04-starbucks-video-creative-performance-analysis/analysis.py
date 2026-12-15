@@ -7,7 +7,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from portfolio.core import Study
-from portfolio.figures import GREY, INK, PALE, bars, canvas, finish
+from portfolio.figures import CONTEXT, FOCUS, bars, line_moment
 
 study = Study(__file__, "Starbucks", ["case_01"], "#006241", video=True)
 m = study.table("moments")
@@ -35,23 +35,18 @@ for start in range(math.ceil(m.end_s.max())):
 seconds = study.save("seconds", pd.DataFrame(timeline))
 assert math.isclose(seconds.cta_clicks.sum(), m.cta_clicks.sum())
 
-fig, ax = canvas(study, "490 playbacks ended in the first three seconds",
-                 "Seattle pickup video   /   Dots show observed boundaries. Dashes interpolate between them.",
-                 "Case 01  •  Delivery 03  •  The last observation is at 10.005 seconds. Per-second estimates are descriptive.",
-                 left=.115)
-ax.axvspan(3,4,color="#E1F3E9")
-ax.plot([0,*m.end_s], [100,*m.retained_pct], marker="o", ms=7, lw=2.3, ls="--", color=study.accent)
-for x,y in zip([0,*m.end_s], [100,*m.retained_pct]):
-    ax.annotate(f"{y:.1f}%", (x,y), xytext=(0,11), textcoords="offset points",
-                ha="center", color=INK, weight="bold", size=10)
-ax.text(3.5, 12, "Phone", ha="center", weight="bold", size=9, color=study.accent)
-ax.set(xlim=(-.4,10.55), ylim=(0,118), xticks=range(11), yticks=range(0,101,25))
-ax.grid(axis="y", color="#DBE6E1")
-ax.set_xlabel("Elapsed video time (seconds)", color=GREY, labelpad=8)
-ax.set_ylabel("Initial playbacks retained (%)", color=GREY, labelpad=10)
-finish(study, fig, "retention")
+src = f"Source: {study.folder.name} outputs/moments.csv · case_01 · delivery_03 · HackerRank exercise data"
+# Only the four measured boundaries are plotted, so every point is a reported count.
+line_moment(study, "retention", "490 of 1,180 playbacks ended before the phone shot at 3 s",
+            "Playbacks still running, count · Seattle pickup video · measured boundaries at 0, 3, 4, 7.8 and 10.005 s",
+            [0, *m.end_s], [m.playbacks_at_start.iloc[0], *m.playbacks_at_end], (3, 4),
+            "Phone shot: 36 of 73 clicks", "Elapsed video time (seconds)", "Playbacks still running",
+            "Straight lines join the four measured segments. Per-second values between them are estimates (seconds.csv).",
+            kind="number", label_at=[3, 4, 7.8], source=src, left=.085)
 bars(study, "clicks", "The order-ahead shot drew 36 of 73 CTA clicks",
-     "Observed clicks by interval   /   The highlighted interval lasts one second",
-     [f"{r.start_s:g} to {r.end_s:g} s" for r in m.itertuples()], m.cta_clicks,
-     "Recorded call-to-action clicks", "Case 01  •  Delivery 03  •  Different interval lengths. See moments.csv for clicks per second.",
-     "number", colours=[PALE,study.accent,PALE,PALE])
+     "Recorded call-to-action clicks by measured interval · intervals differ in length, so the rate is shown too",
+     [f"{r.start_s:g} to {r.end_s:g} s" + ("   order-ahead shot" if r.start_s == 3 else "") for r in m.itertuples()],
+     m.cta_clicks, "Recorded call-to-action clicks",
+     "Clicks cluster in the 3 to 4 s shot. The data show timing, not what caused the clicks.",
+     "number", colours=[FOCUS if r.start_s == 3 else CONTEXT for r in m.itertuples()], source=src, left=.27,
+     annotations=[f"{r.cta_clicks:g} clicks   {r.clicks_per_second:.2f}/s" for r in m.itertuples()])

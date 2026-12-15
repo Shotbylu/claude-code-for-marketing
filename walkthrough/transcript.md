@@ -1,10 +1,12 @@
-# ChatGPT for Marketing | Which Starbucks shot should open the ad?
+# Claude Code for Marketing | Walkthrough v1: which Starbucks shot should open the ad?
 
 Lungelo Sibisi · 70 seconds · Creative strategy · HackerRank exercise
 
-[Watch the video](starbucks.mp4) · [Try the prompt](../prompts/README.md#starbucks) · [Read the edit brief](../04-starbucks-video-creative-performance-analysis/CASE_STUDY.md)
+[Watch the video](starbucks.mp4) · [Try the prompt](../playbook/README.md#starbucks) · [Read the edit brief](../04-starbucks-video-creative-performance-analysis/CASE_STUDY.md)
 
-I asked ChatGPT to explain the decision in under 90 seconds. It produced this captioned walkthrough from the Seattle viewing data and the Boston quality check. The captions below follow the video. The original instrumental score carries no spoken content.
+**This is the version 1 walkthrough, produced by OpenAI's Codex before the Claude Code audit.** The video and its captions are unchanged. Since the audit, the repo describes the first-second finding as 36 of the 73 in-video CTA clicks. The delivery logged 193 clicks in all.
+
+The walkthrough explains the decision from the Seattle viewing data and the Boston quality check. The captions below follow the video. The original instrumental score carries no spoken content.
 
 **00:00.00**  One second of this Starbucks ad drew nearly half its call-to-action clicks.
 

@@ -1,10 +1,10 @@
 # IKEA | Which Chicago audience is actually approved?
 
-[ChatGPT for Marketing](../README.md) · **Budget allocation** · HackerRank exercise · data as of 17 January 2026
+[Claude Code for Marketing](../README.md) · **Budget allocation** · HackerRank exercise · data as of 17 January 2026
 
 > **Plan $77 (about R1,340) per approved market and hold $17 (about R300).**
 
-Lungelo Sibisi directed the exercise. ChatGPT performed the analysis and drafted this budget split.
+Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Approval sheet
 
@@ -18,7 +18,7 @@ Show the city, age band and approval status together. Mark the Chicago 18–24 r
 
 In case 02, the 30 requests on the approval sheet trace to `delivery_20`, ad 03 in `scope_35`. That Chicago audience is labelled 18–24 and explicitly ineligible. Its 7 rejections from 37 reviews also exceeded the 8% ceiling. The approved Chicago audience is `scope_40`, labelled 18+. The eligibility flag decides the booking even where ages overlap.
 
-ChatGPT counted one eligible kit request per fulfilment confirmation, compared spend per request, then checked the reviewed rejection rate before allocating the USD 171 budget.
+The analysis counted one eligible kit request per fulfilment confirmation, compared spend per request, then checked the reviewed rejection rate before allocating the USD 171 budget.
 
 | Approved placement | Ad | Spend (USD) | Requests | USD each | Rejections | Plan (USD) |
 |---|---|---:|---:|---:|---:|---:|
@@ -32,6 +32,15 @@ Give each row a request ID, scope ID and ad ID. Display the market, age band and
 
 **Attribution and limits.** The plan uses the worked examples’ treatment of published numeric reports. Those rows lack explicit settlement dates, so the strict view holds the budget. Reviews due 18 January for New York ad 04 and Chicago ad 02 were pending and cannot affect the 17 January decision. No additional ad ceilings applied to the two selected rows.
 
+**Small samples.** The rejection check rests on 20 reviewed requests for each pick (1 of 20) against 25 for the rejected Chicago ad 05 (5 of 25). One more rejection would put either pick at 2/20, which is 10% and above the 8% limit. Apply the rule as the brief sets it, but treat the ranking of close options as provisional.
+
+## How Claude Code checked this
+
+- The audit re-derived the 30 requests on `delivery_20`, the 7 of 37 rejections, the 77 + 77 split with 17 left, and both rand figures. It found no mismatch.
+- The one thing to add was sample size: the pass/fail calls rest on 20 to 25 reviewed requests, now stated above.
+- `data-auditor` traces each figure to `outputs/*.csv`. `decision-reviewer` challenges the split. `/audit-study 05-ikea-multi-market-campaign-planning` runs both, then `verify.py`.
+- Reuse the [IKEA prompt](../playbook/README.md#ikea).
+
 [Charts](README.md) · [Audience and eligibility checks](outputs/placement_review.csv) · [Source records](outputs/results.csv) · [Spend plan](outputs/plan.csv) · [SQL](queries.sql)
 
-[See the assignment, prompt and charts](README.md) · [Reuse the workflow](../prompts/README.md#ikea)
+[See the assignment, prompt and charts](README.md) · [Reuse the workflow](../playbook/README.md#ikea)

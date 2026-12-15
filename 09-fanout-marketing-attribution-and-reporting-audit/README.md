@@ -1,20 +1,20 @@
 # Fanout | Did the winning ad survive a reporting audit?
 
-[ChatGPT for Marketing](../README.md) · Lungelo Sibisi · Corrected performance report
+[Claude Code for Marketing](../README.md) · Lungelo Sibisi · Corrected performance report
 
 | **Brand** | Fanout |
 |---|---|
 | **Project** | Marketing Attribution and Reporting Audit |
 | **Core skill** | Data reconciliation |
-| **One-line result** | The count fell from 212 to 120 first cross-posts. A different ad came out ahead on cost. |
+| **One-line result** | The first snapshot showed 160 first cross-posts. The signed review cut it to 120, and a different ad came out ahead on cost. |
 
 ## The assignment
 
-[My original brief](../prompts/README.md)
+[My original brief](../playbook/README.md#fanout)
 
 > Fanout: reconcile delivery, outcome, and secondary reports, surface mismatches and double-counting, define a clean reporting method.
 
-ChatGPT analysed the exercise data and prepared the recommendation below.
+Codex built the first analysis of the exercise data. Claude Code then audited it, corrected the claims and rewrote the recommendation below.
 
 [**Read the case study**](CASE_STUDY.md) · [Reconciliation by delivery](outputs/reconciliation.csv) · [Campaign brief](../data/campaign_briefs/fanout.md)
 
@@ -24,9 +24,11 @@ HackerRank exercise · data as of 9 April 2026 · [`case_135`](../data/marketing
 
 Rebuild first cross-posts using the latest report available per delivery. Compare the result with adding every report. Show the impact on spend and ranking, then draft a correction for stakeholders.
 
-[Files and instructions](../prompts/README.md#fanout) · [Main evidence table](outputs/reconciliation.csv) · [ChatGPT’s recommendation](CASE_STUDY.md)
+[Files and instructions](../playbook/README.md#fanout) · [Main evidence table](outputs/reconciliation.csv) · [The recommendation](CASE_STUDY.md)
 
 ## What the data shows
+
+![Ad ranking on the first report versus the latest signed report](outputs/ranking.png)
 
 ![First cross-posts before and after removing superseded reports](outputs/outcomes.png)
 
@@ -36,6 +38,6 @@ Rebuild first cross-posts using the latest report available per delivery. Compar
 
 Run `python 09-fanout-marketing-attribution-and-reporting-audit/analysis.py` from the [repository root](../README.md#how-to-run). The [Python script](analysis.py) runs the [shared cutoff rules](../portfolio/base.sql) and [project SQL](queries.sql) against read-only copies.
 
-The [delivery ledger](outputs/results.csv) links each result to its source reports. The [spend plan](outputs/plan.csv) separates conditional recommendations from strictly date-confirmed spend. Numeric reports lack explicit settlement dates. [See the reporting convention](../portfolio/README.md).
+The [delivery ledger](outputs/results.csv) links each result to its source reports. The [spend plan](outputs/plan.csv) separates conditional recommendations from strictly date-confirmed spend. Numeric reports lack explicit settlement dates. [See the reporting convention](../portfolio/README.md). Claude Code's audit notes for this study are in [How Claude Code checked this](CASE_STUDY.md#how-claude-code-checked-this).
 
 [Explore all ten marketing exercises](../README.md#project-index)

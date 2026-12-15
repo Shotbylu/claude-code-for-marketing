@@ -1,10 +1,10 @@
 # NVIDIA | When does zero mean the campaign failed?
 
-[ChatGPT for Marketing](../README.md) · **Conversion tracking** · HackerRank exercise · data as of 19 August 2026
+[Claude Code for Marketing](../README.md) · **Conversion tracking** · HackerRank exercise · data as of 19 August 2026
 
 > **One zero followed a completed review. The other still had four days left to run.**
 
-Lungelo Sibisi directed the exercise. ChatGPT performed the analysis and drafted this tracking audit.
+Lungelo Sibisi set the brief. Codex built the first analysis; Claude Code audited the numbers, corrected the claims and redrew the charts.
 
 ## Dashboard labels
 
@@ -12,11 +12,11 @@ Use “0 qualifying guide deliveries • review complete” for the reviewed cou
 
 ## What the two reports actually say
 
-**One zero survived reconciliation. The other was a placeholder.** Both dashboards displayed zero for ad 46 on 19 August. Only case 55 had a completed review. Pausing both campaigns on that display alone would treat an open measurement window as a failed launch.
+**One zero survived reconciliation. The other was a placeholder.** Both dashboards displayed zero for ad 46 on 19 August. Only case 55 had a completed review. Reading both zeroes as failed launches on that display alone would treat an open measurement window as a result. Even the reviewed zero is not a verdict on the ad.
 
 ## Follow the event trail
 
-ChatGPT matched each Northeast delivery to its form submissions, any dashboard display, the signed download event and the separate guide delivery failure report. A qualifying download is the first confirmed guide delivery following an eligible attributed click.
+The analysis matched each Northeast delivery to its form submissions, any dashboard display, the signed download event and the separate guide delivery failure report. A qualifying download is the first confirmed guide delivery following an eligible attributed click.
 
 | Case · ad | Forms | Reported downloads | Spend (USD) | USD per download | Delivery failures |
 |---|---:|---:|---:|---:|---:|
@@ -29,10 +29,17 @@ In case 55, review `outcome-report_1660` was due on 18 August. The next day `out
 
 ## What to fix
 
-Reconcile eligible click, form and guide delivery IDs before blaming creative. Aggregate reports cannot identify which forms failed qualification or whether tracking dropped a confirmation. Show “pending” until the signed result arrives. For case 55 alone, prepare a guide-preview headline test after verifying the tracking and settlement. Leave the case 260 test on hold.
+The reviewed zero looks more like a tracking or qualification problem than a failed ad. Case 55 ad 46 had 725 forms and 40 failed deliveries, so about 685 guides were delivered, yet qualifying downloads came to 0. That gap suggests the check to run first. Reconcile eligible click, form and guide delivery IDs before blaming creative. Aggregate reports cannot identify which forms failed qualification or whether tracking dropped a confirmation. Show “pending” until the signed result arrives. For case 55 alone, prepare a guide-preview headline test after verifying the tracking and settlement. Leave the case 260 test on hold.
 
 **Attribution and quality.** All four failure rates clear 8%, which says little about qualification. In each separate USD 120 request, ad 47 has a USD 60 ceiling. Hold the other USD 60 under the worked-example convention. All numeric rows, including the final zero, lack their own settlement date. Strict confirmation therefore remains unavailable.
 
+## How Claude Code checked this
+
+- The audit re-derived the form counts, failure rates, costs per download and review dates (18 and 23 August against the 22 August deadline). It found no arithmetic mismatch.
+- It caught a claim this page never makes. An earlier summary line said a zero “justified a pause”, but this page recommends reconciling IDs and holding the test. The supportable line is that only one of the two reviews was complete.
+- `data-auditor` traces each figure to `outputs/*.csv`. `decision-reviewer` challenges the status labels. `/audit-study 06-nvidia-b2b-lead-generation-audit` runs both, then `verify.py`.
+- Reuse the [NVIDIA prompt](../playbook/README.md#nvidia).
+
 [Charts](README.md) · [Review trail](outputs/audit.csv) · [Source records](outputs/results.csv) · [Spend plan](outputs/plan.csv) · [SQL](queries.sql)
 
-[See the assignment, prompt and charts](README.md) · [Reuse the workflow](../prompts/README.md#nvidia)
+[See the assignment, prompt and charts](README.md) · [Reuse the workflow](../playbook/README.md#nvidia)

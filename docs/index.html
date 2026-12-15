@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code for Marketing: how a marketer checks AI-built analysis</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="How a paid media specialist used Claude Code to audit and rebuild a ten-brand marketing portfolio first built by Codex. The audit found 17 issues. The kit is free to reuse.">
+<style>
+:root{
+  --ink:#0E1E2F; --ink2:#5B6B7B; --grid:#E3E8EE; --context:#B9C4CF;
+  --focus:#1F4FD1; --compare:#E0892B; --pass:#1E7F4F; --fail:#C8382A;
+  --paper:#FFFFFF; --wash:#F6F8FB;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--focus);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:20}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--focus);z-index:30}
+
+/* nav */
+@media (max-width:600px){header.top{position:static}}
+header.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--grid);z-index:10}
+header.top .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--ink2);text-decoration:none;font-size:14px;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--focus)}
+
+/* type */
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.6vw,60px);max-width:17ch}
+h2{font-size:clamp(28px,3.8vw,40px);max-width:24ch}
+h3{font-size:21px;font-family:var(--font);letter-spacing:0}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--ink);max-width:62ch}
+.muted{color:var(--ink2)}
+section{padding:88px 0;border-top:1px solid var(--grid)}
+section.hero{border-top:0;padding:72px 0 80px}
+.intro{max-width:64ch;margin:18px 0 40px;color:var(--ink2);font-size:18px}
+
+/* hero */
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px}
+.hero-grid .lede{max-width:70ch}
+.stat{display:flex;align-items:baseline;gap:14px;margin:30px 0 8px}
+.stat b{white-space:nowrap;font-family:var(--serif);font-size:clamp(64px,9vw,112px);line-height:1;color:var(--focus)}
+.stat span{font-size:18px;color:var(--ink2);max-width:22ch;line-height:1.35}
+.figure{margin:0;border:1px solid var(--grid);background:#fff}
+.figure figcaption{font-size:14px;color:var(--ink2);padding:12px 16px;border-top:1px solid var(--grid)}
+.figure.missing{padding:28px;color:var(--ink2)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:11px 18px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--focus);border-color:var(--focus)}
+.note{border-left:4px solid var(--compare);background:var(--wash);padding:14px 18px;font-size:15px;color:var(--ink);margin:36px 0 0;max-width:80ch}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:var(--grid)}
+.timeline li{position:relative;padding:0 0 34px 56px}
+.timeline li:last-child{padding-bottom:0}
+.dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);font:700 14px/28px var(--font);text-align:center}
+.step-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:6px}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border:2px solid var(--ink);color:var(--ink);background:#fff}
+.chip.haiku{border-style:dotted;border-color:var(--ink2)}
+.chip.sonnet{border-color:var(--focus)}
+.chip.opus{border-color:var(--compare);border-width:3px}
+.chip.plan{background:var(--ink);color:#fff}
+.step-body{margin:0;max-width:70ch}
+.found{margin:8px 0 0;font-weight:600}
+.found .num{font-family:var(--serif);font-size:1.15em}
+
+/* cards */
+.grid{display:grid;gap:24px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--grid);background:#fff;display:flex;flex-direction:column}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:19px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;padding-top:6px}
+.card img{border-bottom:1px solid var(--grid);background:#fff;width:100%}
+.sev{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sev.crit{color:var(--fail)}
+.audit .card{border-top:4px solid var(--ink)}
+.audit .card.crit{border-top-color:var(--fail)}
+.audit p{margin:0}
+.kit .card{border-top:4px solid var(--focus)}
+.kit code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+.steps{counter-reset:s;list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.steps li{counter-increment:s;padding:14px 18px 14px 56px;position:relative;background:var(--wash);border:1px solid var(--grid)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;text-align:center;line-height:28px}
+pre{background:var(--ink);color:#fff;padding:14px 18px;overflow:auto;margin:8px 0 0;font-size:14px;line-height:1.5}
+
+/* explorer */
+.controls{display:flex;gap:18px 24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
+.controls label{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--ink);gap:4px}
+select{font:inherit;font-size:15px;padding:9px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);min-width:170px}
+button.reset{font:inherit;font-size:15px;padding:9px 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button.reset:hover{background:var(--ink);color:#fff}
+.summary{font-size:16px;margin:0 0 14px;min-height:1.6em}
+.summary b{font-family:var(--serif);font-size:1.2em}
+.tablewrap{overflow:auto;max-height:560px;border:1px solid var(--grid)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+thead th{position:sticky;top:0;background:var(--wash);z-index:2;padding:0}
+thead button{font:inherit;font-weight:700;font-size:13px;color:var(--ink);background:none;border:0;cursor:pointer;padding:10px 12px;width:100%;text-align:inherit}
+thead button:hover{background:var(--grid)}
+th[aria-sort="ascending"] button::after{content:" \25B2";font-size:10px}
+th[aria-sort="descending"] button::after{content:" \25BC";font-size:10px}
+tbody tr:hover{background:var(--wash)}
+.dec{font-weight:700}
+.dec.clears{color:var(--pass)}
+.dec.fails{color:var(--fail)}
+.dec.other{color:var(--ink2)}
+.msg{border:2px solid var(--fail);padding:16px 20px;color:var(--ink);background:#fff}
+.hint{font-size:14px;color:var(--ink2);margin-top:10px}
+video{width:100%;max-width:640px;background:var(--ink);display:block}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:56px 0 64px;margin-top:0}
+footer a{color:#fff}
+footer .muted{color:#C9D3DD}
+footer p{max-width:78ch}
+.links-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 22px;padding:0;list-style:none}
+
+@media (max-width:900px){
+  .g3{grid-template-columns:repeat(2,1fr)}
+  section{padding:64px 0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .g3,.g2{grid-template-columns:1fr}
+  header.top .wrap{padding-top:8px;padding-bottom:8px}
+  nav ul{gap:2px 14px}
+  .timeline li{padding-left:48px}
+  .stat{flex-wrap:wrap;gap:6px}
+  section.hero{padding:44px 0 56px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,nav a,.card{transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+  .card:hover{box-shadow:0 6px 24px rgba(14,30,47,.08)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Claude Code for Marketing</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#run">The run</a></li>
+        <li><a href="#audit">Audit</a></li>
+        <li><a href="#studies">Ten studies</a></li>
+        <li><a href="#explore">Explore data</a></li>
+        <li><a href="#kit">The kit</a></li>
+        <li><a href="#results">My results</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Claude Code for Marketing</p>
+        <h1>Which second of a Starbucks ad would you move to the front?</h1>
+        <div class="stat" role="img" aria-label="36 of 73 in-video call-to-action clicks in one second">
+          <b>36<span style="font-size:.4em;color:var(--ink2)"> of 73</span></b>
+          <span>in-video CTA clicks landed in a single second of the ad.</span>
+        </div>
+        <p class="lede">In the Seattle exercise, 490 of 1,180 playbacks ended before the three-second mark. The next second, the phone screen showing order-ahead, drew the clicks. The same delivery logged 193 clicks in all, so this is a finding about in-video button clicks.</p>
+        <p class="lede">The next step is an A/B test, not a conclusion: swap that shot into the opening and keep the cut only if cost per first order falls and seven-day uninstalls stay at or below 10%.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Read the edit brief</a>
+          <a class="btn" href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md">Open the playbook</a>
+          <a class="btn" href="https://github.com/Shotbylu/claude-code-for-marketing">Repo on GitHub</a>
+        </div>
+      </div>
+      <figure class="figure">
+        <img src="../04-starbucks-video-creative-performance-analysis/outputs/clicks.png" width="1824" height="960" alt="Bar chart of in-video call-to-action clicks by interval for the Starbucks Seattle video. The order-ahead screen between seconds 3 and 4 drew 36 clicks. The opening three seconds drew 14.">
+        <figcaption>Source: study 04, outputs/moments.csv. Four measured intervals: 14, 36, 15 and 8 clicks.</figcaption>
+      </figure>
+    </div>
+    <p class="note"><strong>What this is.</strong> OpenAI's Codex built version 1 of this portfolio: the SQL, Python, analyses, first charts, copy and the 70-second video. Claude Code then audited and rebuilt it in one orchestrated run. It did not write the original analysis code. The point of the site is the audit: AI-built analysis needs an independent check.</p>
+  </div>
+</section>
+
+<!-- THE RUN -->
+<section id="run" aria-labelledby="run-h">
+  <div class="wrap">
+    <p class="kicker">How I ran Claude Code on this repo</p>
+    <h2 id="run-h">Plan first, then the right model for each job</h2>
+    <p class="intro">Cheap models did the counting. The strongest model did the judging. A mid-tier model did the building. Subagents are helpers with their own instructions, and each file says which model it uses.</p>
+    <ol class="timeline">
+      <li>
+        <span class="dot" aria-hidden="true">1</span>
+        <div class="step-head"><h3>Plan</h3><span class="chip plan">Plan mode</span></div>
+        <p class="step-body">Wrote the plan, the order of work and which model gets which job before touching a file. I approved it first.</p>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true">2</span>
+        <div class="step-head"><h3>Inventory</h3><span class="chip haiku">Haiku</span></div>
+        <p class="step-body">Counted every mention of the version 1 build tool and checked every local link. Mechanical work, so the cheapest model.</p>
+        <p class="found"><span class="num">92</span> mentions to reword. <span class="num">442</span> local links, <span class="num">0</span> broken.</p>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true">3</span>
+        <div class="step-head"><h3>Audit</h3><span class="chip opus">Opus</span></div>
+        <p class="step-body">Recomputed every number and claim from the CSVs, the source databases and the CV. A missed error is costly, so the strongest model.</p>
+        <p class="found"><span class="num">17</span> issues: <span class="num">2</span> critical, <span class="num">10</span> major, <span class="num">5</span> minor.</p>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true">4</span>
+        <div class="step-head"><h3>Rebuild</h3><span class="chip sonnet">Sonnet</span></div>
+        <p class="step-body">Rebuilt the chart system to a house style, redrew every chart, added a headline claims check to <span class="mono">verify.py</span> and built the kit.</p>
+        <p class="found">Every headline number must now trace to a CSV.</p>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true">5</span>
+        <div class="step-head"><h3>Front door</h3><span class="chip sonnet">Sonnet</span></div>
+        <p class="step-body">Wrote the README, the playbook and this page.</p>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true">6</span>
+        <div class="step-head"><h3>Consistency sweep</h3><span class="chip haiku">Haiku</span></div>
+        <p class="step-body">Made every page agree with the corrected study pages.</p>
+        <p class="found">31 wording fixes across the README, playbook, site and kit.</p>
+      </li>
+      <li>
+        <span class="dot" aria-hidden="true">7</span>
+        <div class="step-head"><h3>Final review</h3><span class="chip opus">Opus</span></div>
+        <p class="step-body">Re-checked every headline against the CSVs and each audit finding against the pages.</p>
+        <p class="found">All 10 headlines matched the CSVs. 14 of 17 findings fixed on the page, 2 accepted with sources stated (Mazda budget and model ranges), 1 left open and stated (two lead counts on my CV). It also caught a stale portfolio PDF and loose wording, fixed before publishing.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- AUDIT -->
+<section id="audit" class="audit" aria-labelledby="audit-h">
+  <div class="wrap">
+    <p class="kicker">What the audit caught</p>
+    <h2 id="audit-h">Five findings worth stealing for your own work</h2>
+    <p class="intro">The audit found 17 issues in all. These five show the kind of error AI-built analysis hides. Each links to the study it affects.</p>
+    <div class="grid g3">
+      <article class="card crit"><div class="body">
+        <span class="sev crit">Critical</span>
+        <h3>The repo's CV named a client beside study 11's figures</h3>
+        <p>The CV in the repo names the client beside the same figures. Study 11 now describes a South African B2B training provider, using summary figures from my CV and campaign records, with no customer-level data in the repo.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/11-b2b-training-lead-generation/CASE_STUDY.md">Study 11</a></p>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="sev">Major</span>
+        <h3>Target's 6% late-delivery check used the wrong base</h3>
+        <p>It divides by units ordered, not net units kept. On net units all four options would exceed 6%, and about three in four ordered units did not survive cancellations and returns.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/02-target-apple-product-profitability-analysis/CASE_STUDY.md">Study 02</a></p>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="sev">Major</span>
+        <h3>Renault's reminder aimed at the wrong cause</h3>
+        <p>Reviewed no-shows are lower in the Midlands (5 of 39, 12.8%) than in London (6 of 41, 14.6%), so the lower drive rate is not a no-show problem.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/07-renault-automotive-lead-to-test-drive-analysis/CASE_STUDY.md">Study 07</a></p>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="sev">Minor</span>
+        <h3>Fanout's 212 was never reported</h3>
+        <p>It is a stacked total. The first snapshot showed 160 first cross-posts and the signed review cut that to 120.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md">Study 09</a></p>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="sev">Major</span>
+        <h3>"36 of 73" left out the other clicks</h3>
+        <p>The 73 are in-video CTA clicks. The delivery logged 193 in all, so the phone shot drew 18.7% of all its clicks.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/04-starbucks-video-creative-performance-analysis/CASE_STUDY.md">Study 04</a></p>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="sev">Also caught</span>
+        <h3>Smaller traps</h3>
+        <p>A Mazda budget figure missing from the public CV, now sourced to my master CV and labelled as a total. Ramp's gain being qualification, not attendance. A Cursor copy line already running in a failed ad. Pass or fail calls resting on 15 to 25 reviewed orders.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md#7-make-a-reviewer-argue-against-the-answer">How to ask for this</a></p>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIES -->
+<section id="studies" aria-labelledby="studies-h">
+  <div class="wrap">
+    <p class="kicker">The worked example</p>
+    <h2 id="studies-h">Ten studies, one rule: every number traces to a file</h2>
+    <p class="intro">HackerRank marketing exercises: briefs about real brands with sample data. The recommendations are proposals. No live ads were placed and no budget was spent. Every finding rests on reports without settlement dates, so none is confirmed under the strict rule.</p>
+    <div class="grid g3" id="cards"></div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview" aria-labelledby="overview-h">
+  <div class="wrap">
+    <p class="kicker">All ten in one report</p>
+    <h2 id="overview-h">113 ad deliveries, one table</h2>
+    <p class="intro">The reporting table joins every delivery from the ten studies. Filter to Starbucks and then "fails" below: the Boston video cost $6 per first order (about R100), but its 12% uninstall rate broke the 10% limit.</p>
+    <figure class="figure" id="overview-fig">
+      <img src="../dashboard/overview.png" alt="Portfolio overview chart: spend and clicks across the 113 exercise deliveries in the ten studies." id="overview-img">
+      <figcaption>Source: dashboard/portfolio_results.csv. <a href="https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC">Open the interactive Looker Studio report</a> or <a href="../dashboard/portfolio_results.csv">download the CSV</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- EXPLORER -->
+<section id="explore" aria-labelledby="explore-h">
+  <div class="wrap">
+    <p class="kicker">Explore the data</p>
+    <h2 id="explore-h">Filter the deliveries yourself</h2>
+    <p class="intro">Live from the CSV in this repo. Choose a brand and a booking decision, then sort any column. Rand figures use a fixed, approximate R17.46 per dollar.</p>
+    <div id="explorer">
+      <div class="controls">
+        <label>Brand <select id="f-brand"><option value="">All brands</option></select></label>
+        <label>Decision <select id="f-dec"><option value="">All decisions</option></select></label>
+        <button type="button" class="reset" id="f-reset">Reset filters</button>
+      </div>
+      <p class="summary" id="summary" aria-live="polite">Loading data...</p>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Deliveries table, scrolls sideways on small screens">
+        <table id="tbl">
+          <caption class="muted" style="text-align:left;padding:10px 12px;font-size:13px">One row per ad delivery. Money in USD.</caption>
+          <thead><tr id="thead"></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="hint">Decision key: clears means the placement qualifies for another booking under the worked examples. fails means the reviewed rate broke the limit. pending means a report was still open. ineligible means the audience was out of scope. closed means no spend capacity. zero outcomes means the latest report shows none.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WALKTHROUGH -->
+<section id="video" aria-labelledby="video-h">
+  <div class="wrap">
+    <p class="kicker">Walkthrough, version 1</p>
+    <h2 id="video-h">The 70-second video Codex made</h2>
+    <p class="intro">This is the version 1 walkthrough, unchanged. Codex produced it before the Claude Code audit.</p>
+    <video controls preload="none" aria-describedby="video-note">
+      <source src="../walkthrough/starbucks.mp4" type="video/mp4">
+      Your browser cannot play this video. <a href="../walkthrough/starbucks.mp4">Download the MP4</a>.
+    </video>
+    <p class="hint" id="video-note"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/walkthrough/transcript.md">Read the transcript</a>. Since the audit, the first-second finding reads 36 of the 73 in-video CTA clicks.</p>
+  </div>
+</section>
+
+<!-- KIT -->
+<section id="kit" class="kit" aria-labelledby="kit-h">
+  <div class="wrap">
+    <p class="kicker">Use the kit</p>
+    <h2 id="kit-h">Everything that did the checking is in the repo</h2>
+    <p class="intro">A rules file, three agents, four skills, three commands and one hook. Clone it, open it in Claude Code and try it on a study.</p>
+    <div class="grid g3">
+      <article class="card"><div class="body"><span class="tag">Rules</span><h3>CLAUDE.md</h3><p>The ten analyst rules every session reads first: one current report, pending is not a result, quality beats cheap cost.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/CLAUDE.md">Read it</a></p></div></article>
+      <article class="card"><div class="body"><span class="tag">Agent, Haiku</span><h3>data-auditor</h3><p>Read-only. Traces every number in a study to a CSV row.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/agents/data-auditor.md">Read it</a></p></div></article>
+      <article class="card"><div class="body"><span class="tag">Agent, Sonnet</span><h3>campaign-analyst</h3><p>Writes the SQL, Python and decision for a study under the repo rules.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/agents/campaign-analyst.md">Read it</a></p></div></article>
+      <article class="card"><div class="body"><span class="tag">Agent, Opus</span><h3>decision-reviewer</h3><p>Read-only. Names the assumption that would reverse the recommendation.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/agents/decision-reviewer.md">Read it</a></p></div></article>
+      <article class="card"><div class="body"><span class="tag">Skill</span><h3>chart-house-style</h3><p>The headline is the finding, one focus colour, pass and fail in words, a source line.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/skills/chart-house-style/SKILL.md">Read it</a></p></div></article>
+      <article class="card"><div class="body"><span class="tag">Skill</span><h3>campaign-audit</h3><p>An eleven-step audit of one study against the rules.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/skills/campaign-audit/SKILL.md">Read it</a></p></div></article>
+      <article class="card"><div class="body"><span class="tag">Skill</span><h3>ad-test-design</h3><p>One variable, one guardrail, a stop rule and a sample-size check.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/skills/ad-test-design/SKILL.md">Read it</a></p></div></article>
+      <article class="card"><div class="body"><span class="tag">Skill and command</span><h3>client-update</h3><p>A short stakeholder update with the decision, the limit and the next step. Drafted for you to review, never sent.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/skills/client-update/SKILL.md">Skill</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/commands/client-update.md">Command</a></p></div></article>
+      <article class="card"><div class="body"><span class="tag">Commands</span><h3>/audit-study, /new-study</h3><p>Audit runs both agents, then verify.py, and changes nothing. New study scaffolds a folder from the existing pattern.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/commands/audit-study.md">audit-study</a><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/commands/new-study.md">new-study</a></p></div></article>
+      <article class="card"><div class="body"><span class="tag">Hook</span><h3>verify after edit</h3><p>Runs verify.py after edits and prints one pass or fail line. It never blocks.</p><p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/.claude/hooks/verify_after_edit.py">Read it</a></p></div></article>
+    </div>
+    <h3 style="margin-top:48px">Try it in three steps</h3>
+    <ol class="steps">
+      <li>Clone the repo.<pre><code>git clone https://github.com/Shotbylu/claude-code-for-marketing</code></pre></li>
+      <li>Open the folder in Claude Code.</li>
+      <li>Run the audit on one study.<pre><code>/audit-study 04-starbucks-video-creative-performance-analysis</code></pre></li>
+    </ol>
+    <p class="hint">The <a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md">playbook</a> has the prompts, the model routing and the seven habits.</p>
+  </div>
+</section>
+
+<!-- MY RESULTS -->
+<section id="results" aria-labelledby="results-h">
+  <div class="wrap">
+    <p class="kicker">My own campaign results</p>
+    <h2 id="results-h">From my professional work, not the exercises</h2>
+    <p class="intro">I work in paid search, paid social and reporting with GA4 and Looker Studio. These results are mine, kept apart from the exercise data.</p>
+    <div class="grid g2">
+      <article class="card"><div class="body">
+        <span class="tag">Mazda Southern Africa</span>
+        <h3>210 test-drive enquiries and 140 dealer leads in three months</h3>
+        <p>The two counts may not describe the same customers, so the case study shows how to match them before quoting a conversion rate.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/real-work/CASE_STUDY.md">Read the case study</a></p>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="tag">B2B training provider</span>
+        <h3>85 leads at R340 each imply about R28,900 in spend. Channel profitability is still unknown.</h3>
+        <p>What four summary figures can and cannot tell a client, and what to collect before a budget increase.</p>
+        <p class="links"><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/11-b2b-training-lead-generation/CASE_STUDY.md">Read the case study</a></p>
+      </div></article>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/">Lungelo Sibisi on LinkedIn</a>
+      <a class="btn" href="../resources/Lungelo-Sibisi-CV.pdf">CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul class="links-row">
+      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing">GitHub repo</a></li>
+      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/README.md">README</a></li>
+      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/playbook/README.md">Playbook</a></li>
+      <li><a href="https://github.com/Shotbylu/claude-code-for-marketing/blob/main/portfolio/README.md">Method</a></li>
+      <li><a href="https://www.linkedin.com/in/lungelo-sibisi-6745aa21b/">LinkedIn</a></li>
+    </ul>
+    <p><strong>Not affiliated with or endorsed by Anthropic or OpenAI.</strong> This is an independent personal project by Lungelo Sibisi, paid media specialist, South Africa. Version 1 was built by OpenAI's Codex. The audit and rebuild were done with Claude Code. Anthropic did not make this site.</p>
+    <p class="muted">The ten exercises use HackerRank sample data. Recommendations are proposals and are not business advice. Dollar figures are USD. Rand figures are approximate, at a fixed R17.46 per dollar.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var GH="https://github.com/Shotbylu/claude-code-for-marketing/";
+  var STUDIES=[
+    {n:"01",brand:"Ramp",skill:"A/B testing",dir:"01-ramp-b2b-demo-conversion-optimisation",img:"cost.png",alt:"Cost per qualified attended demo for the Ramp ads",find:"The new opener cut cost per qualified attended demo by 56%, even though bookings fell."},
+    {n:"02",brand:"Target",skill:"Commercial analytics",dir:"02-target-apple-product-profitability-analysis",img:"contribution.png",alt:"Contribution after media for the Target Apple ads",find:"AirPods earned $480 (about R8,380) more after ad costs in one comparison, despite selling 48 fewer units."},
+    {n:"03",brand:"Samsung",skill:"Paid media optimisation",dir:"03-samsung-galaxy-fold8-customer-acquisition",img:"cost.png",alt:"Cost per retained order for the Samsung Fold8 ads",find:"One group-chat ad cleared the 8% return limit in both states. Each cheaper alternative reached 19.05%."},
+    {n:"04",brand:"Starbucks",skill:"Creative strategy",dir:"04-starbucks-video-creative-performance-analysis",img:"clicks.png",alt:"In-video CTA clicks by interval for the Starbucks video",find:"Test the order-ahead screen first. It drew 36 of the 73 in-video call-to-action clicks in a single second."},
+    {n:"05",brand:"IKEA",skill:"Budget allocation",dir:"05-ikea-multi-market-campaign-planning",img:"budget.png",alt:"Budget split for IKEA Chicago and New York",find:"Plan $77 (about R1,340) per approved market and hold $17 (about R300)."},
+    {n:"06",brand:"NVIDIA",skill:"Conversion tracking",dir:"06-nvidia-b2b-lead-generation-audit",img:"zeros.png",alt:"The two zero results on the NVIDIA guide download dashboard",find:"One zero followed a completed review. The other still had four days left to run."},
+    {n:"07",brand:"Renault",skill:"Funnel optimisation",dir:"07-renault-automotive-lead-to-test-drive-analysis",img:"funnel.png",alt:"Funnel from impression to qualifying test drive for Renault",find:"Of 46,376 impressions, 962 led to clicks and 89 to qualifying drives. Test a more specific headline."},
+    {n:"08",brand:"LinkedIn",skill:"Growth marketing",dir:"08-linkedin-user-onboarding-campaign-analysis",img:"activation.png",alt:"Activation steps for the LinkedIn onboarding campaign",find:"A first publication cost $5.82 (about R100) in Texas and $8.15 (about R140) in New York."},
+    {n:"09",brand:"Fanout",skill:"Data reconciliation",dir:"09-fanout-marketing-attribution-and-reporting-audit",img:"outcomes.png",alt:"Reported outcomes before and after review for Fanout",find:"The first snapshot showed 160 first cross-posts. The signed review cut it to 120, and a different ad came out ahead on cost."},
+    {n:"10",brand:"Cursor",skill:"Performance marketing",dir:"10-cursor-developer-acquisition-strategy",img:"cost.png",alt:"Cost per first passing review for the Cursor ads",find:"Both cheapest ads failed the quality check. The alternatives can take $152 (about R2,650)."}
+  ];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+  var cards=document.getElementById("cards");
+  cards.innerHTML=STUDIES.map(function(s){
+    return '<article class="card"><img loading="lazy" src="../'+s.dir+'/outputs/'+s.img+'" alt="'+esc(s.alt)+'" width="1824" height="960">'+
+      '<div class="body"><span class="tag">'+s.n+' &middot; '+esc(s.skill)+'</span><h3>'+esc(s.brand)+'</h3><p>'+esc(s.find)+'</p>'+
+      '<p class="links"><a href="'+GH+'blob/main/'+s.dir+'/CASE_STUDY.md">Case study</a>'+
+      '<a href="'+GH+'tree/main/'+s.dir+'">Folder</a>'+
+      '<a href="#explore" data-brand="'+esc(s.brand)+'">See rows</a></p></div></article>';
+  }).join("");
+
+  // missing overview image: show a plain note instead of a broken image
+  var oi=document.getElementById("overview-img");
+  oi.addEventListener("error",function(){
+    var f=document.getElementById("overview-fig");
+    f.className="figure missing";
+    f.innerHTML='<p>The overview chart has not loaded. Use the <a href="../dashboard/portfolio_results.csv">CSV</a> or the <a href="https://datastudio.google.com/reporting/4ffd2d75-999a-4e48-9619-33cc135b4428/page/tEnnC">Looker Studio report</a>.</p>';
+  });
+
+  // scroll progress and current section
+  var bar=document.getElementById("progress");
+  function onScroll(){
+    var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?100*h.scrollTop/max:0)+"%";
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  var links=[].slice.call(document.querySelectorAll("nav a"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){links.forEach(function(a){a.removeAttribute("aria-current")});
+          var a=document.querySelector('nav a[href="#'+e.target.id+'"]');if(a)a.setAttribute("aria-current","true");}
+      });
+    },{rootMargin:"-45% 0px -50% 0px"});
+    ["run","audit","studies","explore","kit","results"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
+
+  // CSV parser that handles quoted commas and newlines
+  function parseCSV(t){
+    var rows=[],row=[],f="",q=false,i=0,c;
+    t=t.replace(/^﻿/,"");
+    for(;i<t.length;i++){
+      c=t[i];
+      if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++} else q=false } else f+=c; }
+      else if(c==='"') q=true;
+      else if(c===","){row.push(f);f=""}
+      else if(c==="\n"||c==="\r"){ if(c==="\r"&&t[i+1]==="\n")i++; row.push(f);f="";if(row.length>1||row[0]!=="")rows.push(row);row=[]; }
+      else f+=c;
+    }
+    if(f!==""||row.length){row.push(f);rows.push(row)}
+    return rows;
+  }
+
+  var COLS=[
+    {k:"study",h:"Study",num:true,fmt:function(v){return v}},
+    {k:"brand",h:"Brand"},
+    {k:"region",h:"Region"},
+    {k:"ad_id",h:"Ad"},
+    {k:"spend_usd",h:"Spend (USD)",num:true,fmt:function(v){return v===""?"":"$"+Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}},
+    {k:"clicks",h:"Clicks",num:true,fmt:function(v){return v===""?"":Number(v).toLocaleString("en-US")}},
+    {k:"reported_outcomes",h:"Outcomes",num:true,fmt:function(v){return v===""?"none":Number(v).toLocaleString("en-US")}},
+    {k:"cost_per_outcome_usd",h:"Cost per outcome (USD)",num:true,fmt:function(v){return v===""?"n/a":"$"+Number(v).toFixed(2)}},
+    {k:"quality_pct",h:"Quality %",num:true,fmt:function(v){return v===""?"n/a":Number(v).toFixed(1)+"%"}},
+    {k:"quality_limit_pct",h:"Limit %",num:true,fmt:function(v){return v===""?"n/a":Number(v)+"%"}},
+    {k:"decision",h:"Decision"}
+  ];
+  var data=[],view=[],sortKey=null,sortDir=1;
+  var $=function(id){return document.getElementById(id)};
+  var thead=$("thead"),tbody=$("tbody"),summary=$("summary"),fb=$("f-brand"),fd=$("f-dec");
+
+  function fail(){
+    $("explorer").innerHTML='<div class="msg" role="alert"><strong>The data table could not load.</strong> This page reads ../dashboard/portfolio_results.csv, which the browser could not fetch (this happens when the page is opened as a local file). <a href="../dashboard/portfolio_results.csv">Open the CSV directly</a> or view the <a href="'+GH+'blob/main/dashboard/portfolio_results.csv">file on GitHub</a>.</div>';
+  }
+  function head(){
+    thead.innerHTML=COLS.map(function(c){
+      return '<th scope="col" class="'+(c.num?"num":"")+'" data-k="'+c.k+'" aria-sort="none"><button type="button">'+c.h+'</button></th>';
+    }).join("");
+    [].forEach.call(thead.querySelectorAll("th"),function(th){
+      th.querySelector("button").addEventListener("click",function(){
+        var k=th.getAttribute("data-k");
+        if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=1}
+        render();
+      });
+    });
+  }
+  function cmp(a,b){
+    var x=a[sortKey],y=b[sortKey];
+    var nx=x===""?null:Number(x),ny=y===""?null:Number(y);
+    var numeric=!isNaN(nx)&&!isNaN(ny)&&!(nx===null&&ny===null&&x!==y);
+    if(numeric){ if(nx===null)return 1; if(ny===null)return -1; return (nx-ny)*sortDir; }
+    return String(x).localeCompare(String(y))*sortDir;
+  }
+  function render(){
+    var b=fb.value,d=fd.value;
+    view=data.filter(function(r){return (!b||r.brand===b)&&(!d||r.decision===d)});
+    if(sortKey)view.sort(cmp);
+    [].forEach.call(thead.querySelectorAll("th"),function(th){
+      th.setAttribute("aria-sort",th.getAttribute("data-k")===sortKey?(sortDir===1?"ascending":"descending"):"none");
+    });
+    tbody.innerHTML=view.map(function(r){
+      return "<tr>"+COLS.map(function(c){
+        var v=r[c.k],t=c.fmt?c.fmt(v):esc(v);
+        if(c.k==="decision"){var cls=v==="clears"?"clears":v==="fails"?"fails":"other";t='<span class="dec '+cls+'">'+esc(v)+"</span>"}
+        return '<td class="'+(c.num?"num":"")+'">'+t+"</td>";
+      }).join("")+"</tr>";
+    }).join("");
+    var sp=0,cl=0,zr=0;view.forEach(function(r){sp+=Number(r.spend_usd)||0;cl+=Number(r.clicks)||0;zr+=Number(r.spend_zar)||0});
+    summary.innerHTML=view.length?'<b>'+view.length+"</b> deliveries &middot; <b>$"+sp.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+"</b> spend (about R"+Math.round(zr).toLocaleString("en-US")+") &middot; <b>"+cl.toLocaleString("en-US")+"</b> clicks":"No deliveries match these filters.";
+  }
+  function fill(sel,vals){vals.forEach(function(v){var o=document.createElement("option");o.value=o.textContent=v;sel.appendChild(o)})}
+
+  fetch("../dashboard/portfolio_results.csv").then(function(r){
+    if(!r.ok)throw new Error(r.status);return r.text();
+  }).then(function(t){
+    var rows=parseCSV(t),h=rows.shift();
+    data=rows.map(function(r){var o={};h.forEach(function(k,i){o[k]=r[i]===undefined?"":r[i]});return o});
+    if(!data.length)throw new Error("empty");
+    var uniq=function(k){return data.map(function(r){return r[k]}).filter(function(v,i,a){return v&&a.indexOf(v)===i})};
+    fill(fb,uniq("brand"));fill(fd,uniq("decision"));
+    head();render();
+    fb.addEventListener("change",render);fd.addEventListener("change",render);
+    $("f-reset").addEventListener("click",function(){fb.value="";fd.value="";sortKey=null;render()});
+    cards.addEventListener("click",function(e){
+      var a=e.target.closest("a[data-brand]");
+      if(a){fb.value=a.getAttribute("data-brand");fd.value="";render()}
+    });
+  }).catch(fail);
+})();
+</script>
+</body>
+</html>

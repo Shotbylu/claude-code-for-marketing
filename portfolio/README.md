@@ -1,8 +1,8 @@
-# How ChatGPT checked the marketing data
+# How the marketing data was checked
 
-[Portfolio](../README.md) · [Reporting SQL](base.sql) · [Runner](core.py) · [Checks](../verify.py)
+[Claude Code for Marketing](../README.md) · [Reporting SQL](base.sql) · [Runner](core.py) · [Checks](../verify.py)
 
-I asked ChatGPT to make every recommendation traceable to the underlying reports. It wrote and ran the queries and Python scripts in this repository. This page documents the rules behind the charts, recommendations and dashboard.
+I asked for every recommendation to be traceable to the underlying reports. OpenAI's Codex wrote the original queries and Python scripts in this repository. Claude Code then audited every number and claim against them and rebuilt the charts and checks. This page documents the rules behind the charts, recommendations and dashboard.
 
 **Start with one decision.** In [Fanout](../09-fanout-marketing-attribution-and-reporting-audit/CASE_STUDY.md), the first count of 92 fell to 52 after review. Adding both versions would overstate conversions. Check the [report history](../09-fanout-marketing-attribution-and-reporting-audit/outputs/revisions.csv) against the [final table](../09-fanout-marketing-attribution-and-reporting-audit/outputs/reconciliation.csv) to see which ad won.
 
@@ -12,7 +12,7 @@ The repository includes eight SQLite databases, 30 [campaign briefs](../data/cam
 
 **Settlement is the main limitation.** A result is confirmed only if its report was available and its explicit `settles_on` date was on or before the request’s `as_of` date. Later settlements are pending and cannot affect the decision. A missing date leaves settlement unverified. Every populated outcome-stage row and every populated secondary numerator in this snapshot lacks that date. The strict view therefore has no date-confirmed cost per outcome and releases no spend.
 
-The [worked examples](../data/sample_output.csv) treat populated reports with blank dates as usable. ChatGPT used that **conditional view** in the case studies and charts. It excludes pending reviews and future reports. Every project keeps the two views separate in `outputs/results.csv` and `outputs/plan.csv`. Require dated confirmation before acting on any proposal.
+The [worked examples](../data/sample_output.csv) treat populated reports with blank dates as usable. The case studies and charts use that **conditional view**. It excludes pending reviews and future reports. Every project keeps the two views separate in `outputs/results.csv` and `outputs/plan.csv`. Require dated confirmation before acting on any proposal.
 
 | Check | How it works |
 |---|---|

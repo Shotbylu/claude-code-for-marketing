@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import sqlite3
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
@@ -147,6 +148,102 @@ def check_client_and_report():
         assert (ROOT / f"resources/Lungelo-Sibisi-{name}.pdf").read_bytes().startswith(b"%PDF-")
 
 
+# Claims check: every number in a headline (callout lines and the root "Key finding" column)
+# must come from that study's CSVs, or from a generic derivation of them (see claim_pool).
+# Exceptions: {(file relative to repo, number as written): reason}. Keep this short and justified.
+CLAIMS_ALLOW = {}
+RAND = 17.46  # ZAR per USD used in the prose
+MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*"
+
+
+def numbers(text):
+    """(token, value, decimals, is_rand, is_pct) for each figure; skips years, dates, times, '01' and 'Fold8'."""
+    text = re.sub(rf"\b\d{{1,2}}:\d\d\b|\b\d{{1,2}} {MONTH}|{MONTH} \d{{1,2}}\b|\b\d{{4}}-\d\d-\d\d\b", " ", text)
+    found = []
+    for m in re.finditer(r"(?<![\w.])(R|\$|USD ?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(%)?", text):
+        digits = m.group(2)
+        if (m.group(1) is None and re.fullmatch(r"(19|20)\d\d", digits)) or re.fullmatch(r"0\d+", digits):
+            continue
+        found.append((m.group(0), float((digits + (m.group(3) or "")).replace(",", "")),
+                      len(m.group(3) or ".") - 1, m.group(1) == "R", m.group(4) == "%"))
+    return found
+
+
+assert numbers("$480 (about R8,380)") == [("$480", 480, 0, False, False), ("R8,380", 8380, 0, True, False)]
+assert [n[1] for n in numbers("36 of 73 clicks, 16% on 19 August at 00:03 in 2026, Fold8")] == [36, 73, 16]
+assert numbers("reached 19.05%")[0][1:] == (19.05, 2, False, True)
+
+
+def claim_pool(folder):
+    """Every CSV value, plus derivations from up to 12 values of one column or row within one case_id: the difference, sum and percent change
+    of two values in one column, or, in tables of up to 12 rows, one column as a % of another in one row. Rand claims are USD x 17.46,
+    rounded to the nearest R10 or (the prose is not consistent) the nearest R1."""
+    base, derived, pct = [], [], []
+    for path in [*(folder / "outputs").glob("*.csv"), folder / "campaign.csv"]:
+        if not path.is_file():
+            continue
+        raw = pd.read_csv(path)
+        df = raw.apply(pd.to_numeric, errors="coerce")
+        base.append(df.to_numpy().ravel())
+        pct += [df[c].to_numpy() for c in df if "pct" in c]
+        # Compare within one request (case_id) when the table has several.
+        for part in ([df.loc[g.index] for _, g in raw.groupby("case_id")] if "case_id" in raw else [df]):
+            for axis, frame in enumerate((part, part.T)):
+                for _, col in frame.items():
+                    v = col.dropna().to_numpy()
+                    if len(v) > 12 or (axis and len(raw) > 12):  # shortcut: long lists give so many pairs that any number would match
+                        continue
+                    a, b = v[:, None], v[None, :]
+                    with np.errstate(all="ignore"):
+                        ratio = a / b
+                    if axis == 0:  # down a column: difference, sum, percent change
+                        derived += [abs(a - b).ravel(), (a + b).ravel()]
+                        pct.append(100 * abs(1 - ratio).ravel())
+                    else:  # along a row: one column as a % of another (a rate)
+                        pct.append(100 * ratio.ravel())
+    pct = np.concatenate(pct)
+    base = np.concatenate(base)
+    base = np.unique(base[np.isfinite(base)])
+    derived = np.concatenate(derived)
+    derived = np.unique(derived[np.isfinite(derived)])
+    usd = np.concatenate([base, derived])
+    rand = usd * RAND
+    return base, np.unique(np.concatenate([base, derived])), np.unique(pct[np.isfinite(pct)]), np.unique(np.concatenate([np.round(rand, -1), np.round(rand)]))
+
+
+def claim_ok(pool, value, decimals, is_rand, is_pct):
+    base, every, pct, rand = pool
+    tol = 0.5 * 10 ** -decimals + 1e-9
+    for sample in ([rand, base] if is_rand else [pct, base * 100] if is_pct else [every]):  # base*100: a fraction shown as %
+        i = np.searchsorted(sample, value - tol)
+        if i < len(sample) and sample[i] <= value + tol:
+            return True
+    return False
+
+
+def check_claims():
+    studies = {int(p.name[:2]): p for p in ROOT.glob("[0-9][0-9]-*")}
+    pools, lines = {}, []
+    for n, folder in studies.items():
+        for name in ("CASE_STUDY.md", "README.md"):
+            for i, line in enumerate((folder / name).read_text(encoding="utf-8").splitlines(), 1):
+                if line.startswith("> **"):
+                    lines.append((n, folder / name, i, line))
+    for i, line in enumerate((ROOT / "README.md").read_text(encoding="utf-8").splitlines(), 1):
+        row = re.match(r"\| (\d\d) \|", line)
+        if row:
+            lines.append((int(row.group(1)), ROOT / "README.md", i, line.rstrip("| ").rsplit("|", 1)[1]))
+    bad = []
+    for n, path, i, line in lines:
+        pool = pools.setdefault(n, claim_pool(studies[n]))
+        rel = path.relative_to(ROOT).as_posix()
+        for token, value, decimals, is_rand, is_pct in numbers(line):
+            if not claim_ok(pool, value, decimals, is_rand, is_pct) and (rel, token) not in CLAIMS_ALLOW:
+                bad.append(f'{rel}:{i}  {token}  "{line.strip()}"')
+    assert not bad, f"{len(bad)} headline numbers not tied to the data:\n" + "\n".join(bad)
+    return len(lines)
+
+
 def main():
     db = source_checks()
     with (DATA/"sample_output.csv").open(encoding="utf-8") as f:
@@ -170,8 +267,9 @@ def main():
                 assert (doc.parent/href.split("#")[0]).exists(), (doc,href)
     check_findings()
     check_client_and_report()
+    claims = check_claims()
     print(f"Passed {len(FOLDERS)} exercises, one client case, dashboard export, {len(decisions)} requests, "
-          f"{len(decisions.intersection(examples))} worked allocation checks and all local links.")
+          f"{len(decisions.intersection(examples))} worked allocation checks, all local links and {claims} headline claims.")
 
 
 if __name__=="__main__":
